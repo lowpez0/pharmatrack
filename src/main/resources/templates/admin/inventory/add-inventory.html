@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Inventory</title>
+    <link rel="stylesheet" href="inventory-forms.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+</head>
+<body>
+
+<nav>
+    <button id="navbtn">
+        <div id="navlogo"></div>
+        PharmaTrack
+    </button>
+
+    <section id="navcontainer">
+        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/admin/inventory" class="currentTab"><i class="fas fa-box-open"></i>Inventory</a>
+        <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn">
+            <i class="fas fa-right-from-bracket"></i>Log Out
+        </button>
+    </section>
+</nav>
+
+<main>
+    <section class="content">
+        <h1>Inventory</h1>
+
+        <div class="inventory">
+
+            <form class="formContainer" method="post" action="/admin/inventory/save">
+
+                <h2>Supply Information</h2>
+
+                <div class="inputMedName">
+                    <label for="medicineId">Medicine Name</label>
+                    <select name="medicineId" id="medicineId" required>
+                        <option value="">Select medicine</option>
+                    </select>
+                </div>
+
+                <div class="inputBatchNo">
+                    <label for="batchNumber">Batch No.</label>
+                    <input type="text" name="batchNumber" id="batchNumber" required>
+                </div>
+
+                <div class="inputQuantity">
+                    <label for="quantityReceived">Quantity</label>
+                    <input type="number" name="quantityReceived" id="quantityReceived" min="1" required>
+                </div>
+
+                <div class="inputSupplier">
+                    <label for="supplier">Supplier</label>
+                    <input type="text" name="supplier" id="supplier" required>
+                </div>
+
+                <div class="inputDateReceived">
+                    <label for="dateReceived">Date Received</label>
+                    <input type="date" name="dateReceived" id="dateReceived" required>
+                </div>
+
+                <div class="inputExpireDate">
+                    <label for="expiryDate">Expiration Date</label>
+                    <input type="date" name="expiryDate" id="expiryDate" required>
+                </div>
+
+                <div class="saveSupply">
+                    <button type="submit" id="saveMed">Save</button>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

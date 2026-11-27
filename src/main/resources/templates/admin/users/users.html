@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Users</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/admin/users/users.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+</head>
+
+<body>
+
+<aside id="mainFrame1">
+    <div class="logo"></div>
+</aside>
+
+<nav>
+    <button id="navbtn">
+        <div id="navlogo"></div>
+        PharmaTrack
+    </button>
+
+    <section id="navcontainer">
+        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+        <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/admin/users" class="currentTab"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn">
+            <i class="fas fa-right-from-bracket"></i>Log Out
+        </button>
+    </section>
+</nav>
+
+<main>
+    <section class="content">
+        <h1>Users</h1>
+
+        <div class="Users" id="userManagement">
+            <div id="userTable">
+                <h2>PharmaTrack Accounts</h2>
+
+                <a href="/admin/users/add" id="addAcc">
+                    <i class="fas fa-plus"></i>Add Account
+                </a>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr>
+                        <td>EMP-001</td>
+                        <td>John Doe</td>
+                        <td>JohnDoe</td>
+                        <td>EMPLOYEE</td>
+                        <td>ACTIVE</td>
+                        <td>
+                            <form action="/admin/users/1/deactivate" method="post">
+                                <button type="submit">Deactivate</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>EMP-002</td>
+                        <td>Jane Doe</td>
+                        <td>JaneReze</td>
+                        <td>ADMIN</td>
+                        <td>ACTIVE</td>
+                        <td>
+                            <form action="/admin/users/2/deactivate" method="post">
+                                <button type="submit">Deactivate</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="pageButtons">
+            <button id="prevBtn">Previous</button>
+            <button id="currBtn">1</button>
+            <button id="nextBtn">Next</button>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

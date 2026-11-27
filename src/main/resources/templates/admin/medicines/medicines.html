@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Medicines</title>
+    <link rel="stylesheet" href="/admin/medicines/medicines.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+</head>
+<body>
+<dialog id="batchDialog">
+    <div class="dialogHeader">
+        <div>
+            <h2 id="dialogMedicineName">Amoxicillin</h2>
+            <p id="dialogMedicineDetails">Amoxll | 250mg | Antibiotics</p>
+        </div>
+        <button type="button" id="closeDialog">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="dialogContent">
+        <div class="batchHeader">
+            <h3>Medicine Batches</h3>
+            <button type="button" id="addBatchBtn">
+                <i class="fas fa-plus"></i> Add Stock
+            </button>
+        </div>
+        <table class="batchTable">
+            <thead>
+            <tr>
+                <th>Batch Number</th>
+                <th>Quantity Received</th>
+                <th>Remaining</th>
+                <th>Supplier</th>
+                <th>Expiry Date</th>
+                <th>Date Received</th>
+            </tr>
+            </thead>
+            <tbody id="batchTableBody">
+            <!-- Batches will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+</dialog>
+
+<dialog id="addBatchDialog">
+    <div class="dialogHeader">
+        <div>
+            <h2>Add New Batch</h2>
+            <p id="addBatchMedicineName">Amoxicillin</p>
+        </div>
+        <button type="button" id="closeAddBatchDialog">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <form id="addBatchForm">
+        <div class="addBatchInputs">
+            <div>
+                <label for="batchNumber">Batch Number</label>
+                <input type="text" id="batchNumber" name="batchNumber" required>
+            </div>
+            <div>
+                <label for="quantityReceived">Quantity Received</label>
+                <input type="number" id="quantityReceived" name="quantityReceived" min="1" required>
+            </div>
+            <div>
+                <label for="supplier">Supplier</label>
+                <input type="text" id="supplier" name="supplier" required>
+            </div>
+            <div>
+                <label for="expiryDate">Expiry Date</label>
+                <input type="date" id="expiryDate" name="expiryDate" required>
+            </div>
+            <div>
+                <label for="dateReceived">Date Received</label>
+                <input type="date" id="dateReceived" name="dateReceived" required>
+            </div>
+        </div>
+        <div class="addBatchActions">
+            <button type="button" id="cancelAddBatch">Cancel</button>
+            <button type="submit" id="saveBatchBtn">Save Batch</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="addMedicineDialog">
+    <div class="addMedicineHeader">
+        <h2>Add Medicine</h2>
+        <button type="button" id="closeMedicineDialog">&times;</button>
+    </div>
+    <form id="addMedicineForm"
+          th:action="@{/admin/medicines}"
+          th:object="${medicine}"
+          method="post">
+        <div th:if="${errorMessage}" class="errorMessage" th:text="${errorMessage}"></div>
+        <div class="medicineInputs">
+            <div>
+                <label for="genericMedicineName">Generic Medicine Name</label>
+                <input type="text" id="genericMedicineName" th:field="*{genericMedicineName}" maxlength="100" required>
+            </div>
+            <div>
+                <label for="medicineBrand">Medicine Brand</label>
+                <input type="text" id="medicineBrand" th:field="*{medicineBrand}" maxlength="100" required>
+            </div>
+            <div>
+                <label for="dosageForm">Dosage Form</label>
+                <input type="text" id="dosageForm" th:field="*{dosageForm}" maxlength="100" placeholder="e.g. Tablet, Capsule, Syrup" required>
+            </div>
+            <div>
+                <label for="strength">Strength</label>
+                <input type="text" id="strength" th:field="*{strength}" maxlength="100" placeholder="e.g. 500mg" required>
+            </div>
+            <div>
+                <label for="category">Category</label>
+                <input type="text" id="category" th:field="*{category}" maxlength="100" required>
+            </div>
+            <div>
+                <label for="sellingPrice">Selling Price</label>
+                <input type="number" id="sellingPrice" th:field="*{sellingPrice}" min="0" step="0.01" required>
+            </div>
+            <div>
+                <label for="minStockLevel">Minimum Stock Level</label>
+                <input type="number" id="minStockLevel" th:field="*{minStockLevel}" min="0" step="1" required>
+            </div>
+        </div>
+        <div class="addMedicineActions">
+            <button type="button" id="cancelMedicineBtn">Cancel</button>
+            <button type="submit" id="saveMedicineBtn">Save Medicine</button>
+        </div>
+    </form>
+</dialog>
+
+<aside id="mainFrame1">
+    <div class="logo"></div>
+</aside>
+<nav>
+    <button id="navbtn">
+        <div id="navlogo"></div>
+        PharmaTrack
+    </button>
+    <section id="navcontainer">
+        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/admin/medicines" class="currentTab"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+        <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn">
+            <i class="fas fa-right-from-bracket"></i>Log Out
+        </button>
+    </section>
+</nav>
+
+<main>
+    <section class="content">
+        <!-- PAGE HEADER -->
+        <div class="pageHeader">
+            <h1>Medicines</h1>
+            <button type="button" id="addMedicineBtn" class="addMedicineBtn">
+                <i class="fa-solid fa-plus"></i>
+                Add Medicine
+            </button>
+        </div>
+
+        <!-- MEDICINE TABLE -->
+        <div class="medicines">
+            <div id="medTable">
+                <table id="medicineTable">
+                    <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Brand</th>
+                        <th>Dosage</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr class="medicineRow"
+                        th:each="med : ${medicines}"
+                        th:data-id="${med.medicineId}"
+                        th:data-name="${med.genericMedicineName}"
+                        th:data-brand="${med.medicineBrand}"
+                        th:data-dosage="${med.strength}"
+                        th:data-category="${med.category}">
+                        <td th:text="${med.genericMedicineName}"></td>
+                        <td th:text="${med.medicineBrand}"></td>
+                        <td th:text="${med.strength}"></td>
+                        <td th:text="${med.category}"></td>
+                        <td th:text="${'₱' + #numbers.formatDecimal(med.sellingPrice, 1, 2)}"></td>
+                        <td>—</td>
+                        <td>
+                            <button type="button" aria-label="Delete medicine">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAGINATION -->
+        <div id="pageButtons">
+            <button type="button" id="prevBtn">Previous</button>
+            <div id="pageNumbers"></div>
+            <button type="button" id="nextBtn">Next</button>
+        </div>
+    </section>
+</main>
+
+<script th:src="@{/admin/medicines/medicines.js}"></script>
+</body>
+</html>

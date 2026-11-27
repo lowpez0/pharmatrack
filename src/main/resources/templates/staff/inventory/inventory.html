@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Staff Inventory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/staff/inventory/inventory.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+    <script src="/shared/confirm-prompt.js"></script>
+</head>
+
+<body>
+
+    <aside id="mainFrame1">
+        <div class="logo"></div>
+    </aside>
+
+<!--- NAVIGATION BAR --->
+
+    <nav>
+        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+
+        <section id="navcontainer">
+            <a href="/staff/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+            <a href="/staff/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+            <a href="/staff/inventory"  class="currentTab"><i class="fas fa-box-open"></i>Inventory</a>
+            <a href="/staff/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+            <a href="/staff/reports"><i class="fas fa-chart-line"></i>Reports</a>
+            <a href="/staff/profile"><i class="fas fa-user"></i>Profile</a>
+            <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        </section>
+    </nav>
+
+<!--- MAIN CONTENT --->
+        
+    <main>
+        <section id="content" class="content">
+            <h1>Medicines</h1>
+            <div id="batchManagement">
+                <h2>Batch Management</h2>
+                <div id="batchTable">
+                    <table>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Medicine</th>
+                            <th>Batch No.</th>
+                            <th>Quantity</th>
+                            <th>Remaining</th>
+                            <th>Supplier</th>
+                            <th>Expiration</th>
+                            <th>Date Received</th>
+                        </tr>
+
+                        <tr>
+                            <td>BAT-001</td>
+                            <td>Paracetamol</td>
+                            <td>PCM-001</td>
+                            <td>100</td>
+                            <td>120</td>
+                            <td>Abc Inc.</td>
+                            <td>2026-12-10</td>
+                            <td>2026-01-15</td>
+                        </tr>
+
+                        <tr>
+                            <td>BAT-002</td>
+                            <td>Amoxicillin</td>
+                            <td>AMC-001</td>
+                            <td>100</td>
+                            <td>120</td>
+                            <td>Abc Inc.</td>
+                            <td>2026-12-10</td>
+                            <td>2026-01-15</td>
+                        </tr>
+
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div id="pageButtons">
+                    <button id="prevBtn">Previous</button>
+                    <button id="currBtn">1</button>
+                    <button id="nextBtn">Next</button>
+                </div>
+            </div>
+
+            <div id="stockLevels">
+                <h2>Stock Levels</h2>
+                <div id="stockTable">
+                    <table>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                        </tr>
+
+                        <tr>
+                            <td>Paracetamol</td>
+                            <td>1000</td>
+                            <td>In Stock</td>
+                        </tr>
+
+                        <tr>
+                            <td>Amoxicillin</td>
+                            <td>1000</td>
+                            <td>In Stock</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="pageButtons">
+                    <button id="prevBtn">Previous</button>
+                    <button id="currBtn">1</button>
+                    <button id="nextBtn">Next</button>
+                </div>
+            </div>
+
+            <div id="expirationDates">
+                <h2>Expiration Dates</h2>
+                <div id="expirationTable">
+                    <table>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Batch No.</th>
+                            <th>Expiration</th>
+                        </tr>
+
+                        <tr>
+                            <td>Paracetamol</td>
+                            <td>PCM-001</td>
+                            <td>2026-12-10</td>
+                        </tr>
+
+                        <tr>
+                            <td>Amoxicillin</td>
+                            <td>AMC-001</td>
+                            <td>2026-12-10</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="pageButtons">
+                    <button id="prevBtn">Previous</button>
+                    <button id="currBtn">1</button>
+                    <button id="nextBtn">Next</button>
+                </div>
+            </div>
+
+            <div id="logoutConfirm" class="hideContent">
+                <div>
+                    <h3>Logout Confirmation</h3>
+                    <h4>Are you sure you want to logout?</h4>
+                    <div>
+                        <button>Logout</button>
+                        <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+</body>
+
+</html>

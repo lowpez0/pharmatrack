@@ -32,8 +32,8 @@ public class TransactionItemService {
     }
 
     public TransactionItem createTransactionItem(Integer transactionId,
-                                                  Integer medicineId,
-                                                  TransactionItem item) {
+                                                 Integer medicineId,
+                                                 TransactionItem item) {
         SalesTransaction transaction = salesTransactionRepo.findById(transactionId)
                 .orElseThrow(() ->
                         new EntityNotFoundException("Sales Transaction not found"));

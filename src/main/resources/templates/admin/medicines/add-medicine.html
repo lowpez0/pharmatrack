@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Medicines</title>
+    <link rel="stylesheet" href="medicine-forms.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+</head>
+<body>
+
+<nav>
+    <button id="navbtn">
+        <div id="navlogo"></div>
+        PharmaTrack
+    </button>
+
+    <section id="navcontainer">
+        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/admin/medicines" class="currentTab"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+        <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn">
+            <i class="fas fa-right-from-bracket"></i>Log Out
+        </button>
+    </section>
+</nav>
+
+<main>
+    <section class="content">
+        <h1>Medicines</h1>
+
+        <div class="medicines">
+
+            <form class="formContainer" method="post" action="/admin/medicines/save">
+
+                <h2>Drug Information</h2>
+
+                <div class="inputMed">
+                    <label for="genericMedicineName">Medicine Name</label>
+                    <input type="text" name="genericMedicineName" id="genericMedicineName" required>
+                </div>
+
+                <div class="inputDos">
+                    <label for="dosageForm">Dosage</label>
+                    <input type="text" name="dosageForm" id="dosageForm" required>
+                </div>
+
+                <div class="inputBrand">
+                    <label for="medicineBrand">Brand Name</label>
+                    <input type="text" name="medicineBrand" id="medicineBrand" required>
+                </div>
+
+                <div class="inputBatch">
+                    <label for="strength">Batch No.</label>
+                    <input type="text" name="strength" id="strength" required>
+                </div>
+
+                <div class="inputStock">
+                    <label for="minStockLevel">Stock</label>
+                    <input type="number" name="minStockLevel" id="minStockLevel" min="0" required>
+                </div>
+
+                <div class="inputPrice">
+                    <label for="sellingPrice">Price</label>
+                    <input type="number" name="sellingPrice" id="sellingPrice" min="0" step="0.01" required>
+                </div>
+
+                <div class="inputValue">
+                    <label for="category">Value</label>
+                    <input type="text" name="category" id="category" required>
+                </div>
+
+                <div class="saveMed">
+                    <button type="submit" id="saveMed">Save</button>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

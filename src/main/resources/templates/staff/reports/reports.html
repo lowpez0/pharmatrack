@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Staff Reports</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/staff/reports/reports.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+    <script src="/shared/confirm-prompt.js"></script>
+</head>
+
+<body>
+
+    <aside id="mainFrame1">
+        <div class="logo"></div>
+    </aside>
+
+<!--- NAVIGATION BAR --->
+
+    <nav>
+        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+
+        <section id="navcontainer">
+            <a href="/staff/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+            <a href="/staff/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+            <a href="/staff/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+            <a href="/staff/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+            <a href="/staff/reports"  class="currentTab"><i class="fas fa-chart-line"></i>Reports</a>
+            <a href="/staff/profile"><i class="fas fa-user"></i>Profile</a>
+            <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        </section>
+    </nav>
+
+<!--- MAIN CONTENT --->
+        
+    <main>
+        <section id="content" class="content">
+            <h1>Reports</h1>
+            <div class="salesTrends">
+                <h2>Sales Trends</h2>
+            </div>
+
+            <div class="topSelling">
+                <h2>Top-Selling Medicines</h2>
+                <div id="topSellingTable">
+                    <table>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Quantity Sold</th>
+                            <th>Total Sales</th>
+                        </tr>
+
+                        <tr>
+                            <td>Amoxicillin</td>
+                            <td>123</td>
+                            <td>₱12345.00</td>
+                        </tr>
+
+                        <tr>
+                            <td>Amoxicillin</td>
+                            <td>123</td>
+                            <td>₱12345.00</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div id="logoutConfirm" class="hideContent">
+                <div>
+                    <h3>Logout Confirmation</h3>
+                    <h4>Are you sure you want to logout?</h4>
+                    <div>
+                        <button>Logout</button>
+                        <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+</body>
+
+</html>

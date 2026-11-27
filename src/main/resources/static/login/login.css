@@ -1,0 +1,191 @@
+/* ------------------------For Accounts------------------------ */
+
+/* ------------Yung "PharmaTrack na parang header------------ */
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: 35vh;
+    aspect-ratio: 16 / 7;
+    background: #5f1616;
+    border-radius: 0px 0px 50px 50px;
+    box-shadow: 0px 20px 30px grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins';
+    animation: slide 0.25s ease-out forwards;
+    animation-delay: 2.5s;
+    transform: translateY(-100%);
+    z-index: 2;
+}
+
+header div{
+    width:80%;
+    height: 50%;
+    background: url("../assets/images/logo-wide.png") center / contain no-repeat;
+}
+
+@keyframes slide {
+    100%{
+        transform: translateY(0);
+    }
+}
+
+/* ------------------------yung sa main content------------------------ */
+
+main{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: auto;
+}
+
+main section{
+    width: 80vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    animation: slide 0.25s ease-out forwards;
+    animation-delay: 2.5s;
+    transform: translateY(100%);
+}
+
+main section > div, main section form{
+    padding: 20px;
+}
+
+/*------------------------ yung sa roles ------------------------*/
+
+.whitespace{
+    width: 100%;
+    max-height: 35vh;
+    aspect-ratio: 16 / 10;
+    grid-column: 1 / -1;
+}
+
+.instruction {
+    width: 100%;
+    margin: 0;
+    min-width: 0;
+    grid-column: 1 / -1;
+}
+
+.instruction *{
+    margin: 0;
+}
+
+.instruction h1{
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.instruction p{
+    font-size: 15px;
+    font-weight: 600;
+    color: gray;
+}
+
+.roles h2{
+    margin: 0;
+    width: 100%;
+    max-width: 400px;
+    font-family: 'poppins';
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.roles button{
+    margin: 5px;
+    width: 100%;
+    max-width: 400px;
+    height: 80px;
+    border: 1px solid gray;
+    border-radius: 15px;
+    font-size: 18px;
+    background: rgb(240, 240, 240);
+    cursor: pointer;
+}
+
+.roles button:hover, .submitbtn:hover{
+    filter: brightness(90%);
+}
+
+.roles button:active, .submitbtn:active{
+    filter: brightness(70%);
+}
+
+.adminbtn{
+    margin-top: 0;
+}
+
+/*------------------------ yung sign-in form ------------------------*/
+
+.signInForm{
+    min-height: 35vh;
+    height: 30vh;
+}
+
+.signInForm *{
+    display: block;
+}
+
+.signInForm div{
+    height: 15px;
+}
+
+.signInForm label{
+    font-family: 'Poppins';
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.signInForm input{
+    width: 100%;
+    max-width: 300px;
+    height: 50px;
+    margin-bottom: 10px;
+    background: rgb(240, 240, 240);
+    border-radius: 10px;
+    border: 1px solid gray;
+}
+
+.signInForm .submitbtn{
+    height: 40px;
+    background: #a61d1d;
+    border-radius: 10px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    main section {
+        grid-template-columns: 1fr;
+    }
+
+    .instruction {
+        grid-column: span 1;
+    }
+
+    main section article{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signInForm input{
+        min-width: 300px;
+    }
+}
+
+@media (max-height: 670px) {
+    main *{
+        transform: scale(80%);
+    }
+}

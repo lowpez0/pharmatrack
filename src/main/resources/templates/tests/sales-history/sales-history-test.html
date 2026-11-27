@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Staff Sales</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="PharmaTrack Staff Sales.css">
+    <link rel="stylesheet" href="/tests/sales-history/sales-history-test.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+    <script src="PharmaTrack Staff Sales.js" defer></script>
+</head>
+
+<body>
+
+    <aside id="mainFrame1">
+        <div class="logo"></div>
+    </aside>
+
+<!--- NAVIGATION BAR --->
+
+    <nav>
+        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+
+        <section id="navcontainer">
+            <a href="/tests/PharmaTrack Staff Dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+            <a href="/tests/PharmaTrack Staff Medicines"><i class="fas fa-capsules"></i>Medicines</a>
+            <a href="/tests/PharmaTrack Staff Inventory"><i class="fas fa-box-open"></i>Inventory</a>
+            <a href="/tests/PharmaTrack Staff Sales"  class="currentTab"><i class="fas fa-shopping-cart"></i>Sales</a>
+            <a href="/tests/PharmaTrack Staff Reports"><i class="fas fa-chart-line"></i>Reports</a>
+            <a href="/tests/PharmaTrack Staff Profile"><i class="fas fa-user"></i>Profile</a>
+            <button class="logoutbtn"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        </section>
+    </nav>
+
+<!--- MAIN CONTENT --->
+        
+    <main>
+        <section id ="content2" class="content">
+            <h1>Sales History</h1>
+
+            <div class="totalTransactionsTab">
+                <h2>Total Transactions</h2>
+                <data>12345</data>
+                <p>from selected period</p>
+            </div>
+
+            <div class="totalSalesTab">
+                <h2>Total Sales</h2>
+                <data>₱12345</data>
+                <p>from selected period</p>
+            </div>
+
+            <div class="searchTransactionsTab">
+                <h2>Search Transactions</h2>
+                <h3>Date Filter</h3>
+                <div class="searchTransButtons">
+                    <button class="currentSearchButton">All</button>
+                    <button>Today</button>
+                    <button>Week</button>
+                    <button>Month</button>
+                </div>
+            </div>
+
+            <div class="transactionRecordsTab">
+                <h2>Transaction Records</h2>
+                <div class="transactionTable">
+                    <table>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                        </tr>
+
+                        <tr>
+                            <td>TRX-001</td>
+                            <td>2026-10-31</td>
+                            <td>2</td>
+                            <td>₱16.00</td>
+                        </tr>
+                    </table>
+                </div>
+                <div id="pageButtons">
+                    <button id="prevBtn">Previous</button>
+                    <button id="currBtn">1</button>
+                    <button id="nextBtn">Next</button>
+                </div>
+
+                <div id="salesTabButton">
+                    <button id="historyBtn" type="button" onclick="salesHistoryShow()">Sales History</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Staff Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/staff/dashboard/dashboard.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+    <script src="/shared/confirm-prompt.js"></script>
+</head>
+
+<body>
+
+    <aside id="mainFrame1">
+        <div class="logo"></div>
+    </aside>
+
+<!--- NAVIGATION BAR --->
+
+    <nav>
+        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+
+        <section id="navcontainer">
+            <a href="/staff/dashboard" class="currentTab"><i class="fas fa-th-large"></i>Dashboard</a>
+            <a href="/staff/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+            <a href="/staff/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+            <a href="/staff/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+            <a href="/staff/reports"><i class="fas fa-chart-line"></i>Reports</a>
+            <a href="/staff/profile"><i class="fas fa-user"></i>Profile</a>
+            <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        </section>
+    </nav>
+
+<!--- MAIN CONTENT --->
+        
+    <main>
+        <section id="content" class="content">
+            <h1>Dashboard</h1>
+
+            <div id="totalInventory">
+                <h2>Total Inventory</h2>
+                <data>12345</data>
+                <p></p>
+            </div>
+
+            <div id="monthlyRevenue">
+                <h2>Monthly Revenue</h2>
+                <data>₱123,456</data>
+                <p>from 123 orders</p>
+            </div>
+
+            <div id="lowStockAlerts">
+                <h2>Low Stock Alerts</h2>
+                <data>123</data>
+                <p>items need attention</p>
+            </div>
+
+            <div id="ExpiryAlerts">
+                <h2>Expiry Alerts</h2>
+                <data>123</data>
+                <p>items need attention</p>
+            </div>
+
+            <div id="salesOverview">
+                <h2>Sales Overview</h2>
+                <p>Weekly Sales</p>
+                <talbe></table>
+            </div>
+
+            <div id="topSelling">
+                <h2>Top-Selling Medicines</h2>
+                <div id="tsmTable">
+                    <table>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Sales</th>
+                        </tr>
+                        <tr>
+                            <td>Amoxicillin 250mg</td>
+                            <td>₱12345</td>
+                        </tr>
+                        <tr>
+                            <td>Metformin 250mg</td>
+                            <td>₱12345</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div id="specificStockAlert">
+                <h2>Low Stock Alert</h2>
+                <div id="lsaTable">
+                    <table>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Stock</th>
+                        </tr>
+                        <tr>
+                            <td>Amoxicillin 250mg</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>Metformin 250mg</td>
+                            <td>15</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div id="specificExpiryAlert">
+                <h2>Expiry Alert</h2>
+                <div id="seaTable">
+                    <table>
+                        <tr>
+                            <th>Medicine</th>
+                            <th>Expiration</th>
+                        </tr>
+                        <tr>
+                            <td>Amoxicillin 250mg</td>
+                            <td>2026-11-15</td>
+                        </tr>
+                        <tr>
+                            <td>Metformin 250mg</td>
+                            <td>2026-11-15</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div id="logoutConfirm" class="hideContent">
+                <div>
+                    <h3>Logout Confirmation</h3>
+                    <h4>Are you sure you want to logout?</h4>
+                    <div>
+                        <button>Logout</button>
+                        <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+</body>
+
+</html>
