@@ -22,14 +22,7 @@ public class MedicineService {
 
     public Medicine createMedicine(Medicine medicine) {
 
-        if (medicine.getSellingPrice() == null ||
-                medicine.getSellingPrice().signum() < 0) {
-            throw new IllegalArgumentException("Invalid selling price");
-        }
-
-        if (medicine.getMinStockLevel() < 0) {
-            throw new IllegalArgumentException("Minimum stock level cannot be negative");
-        }
+        validateMedicine(medicine);
 
         boolean exists = medicineRepo
                 .existsByGenericMedicineNameAndMedicineBrandAndDosageFormAndStrength(
@@ -63,8 +56,32 @@ public class MedicineService {
         return medicineRepo.findByCategoryIgnoreCase(category);
     }
 
+    private void validateMedicine(Medicine medicine) {
+        if (medicine.getSellingPrice() == null ||
+                medicine.getSellingPrice().signum() < 0) {
+            throw new IllegalArgumentException("Invalid selling price");
+        }
+        if (medicine.getMinStockLevel() < 0) {
+            throw new IllegalArgumentException("Minimum stock level cannot be negative");
+        }
+    }
+
     public Medicine updateMedicine(Integer medicineId, Medicine updatedMedicine) {
         Medicine existingMedicine = getMedicineById(medicineId);
+
+        validateMedicine(updatedMedicine);
+
+        boolean duplicate = medicineRepo
+                .existsByGenericMedicineNameAndMedicineBrandAndDosageFormAndStrengthAndMedicineIdNot(
+                        updatedMedicine.getGenericMedicineName(),
+                        updatedMedicine.getMedicineBrand(),
+                        updatedMedicine.getDosageForm(),
+                        updatedMedicine.getStrength(),
+                        medicineId);
+
+        if (duplicate) {
+            throw new IllegalArgumentException("Medicine already exists");
+        }
 
         existingMedicine.setGenericMedicineName(updatedMedicine.getGenericMedicineName());
         existingMedicine.setMedicineBrand(updatedMedicine.getMedicineBrand());

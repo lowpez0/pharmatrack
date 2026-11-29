@@ -72,7 +72,7 @@ async function loadBatches() {
             .filter(batch => batch.quantityRemaining > 0 && batch.expiryDate >= todayString)
             .reduce((total, batch) => total + batch.quantityRemaining, 0);
 
-        selectedMedicineRow.cells[5].textContent = totalStock;
+        selectedMedicineRow.cells[5].textContent = `${totalStock} / ${selectedMedicineRow.dataset.minStock}`;
     } catch (error) {
         console.error("Error loading batches:", error);
         batchTableBody.innerHTML = `<tr><td colspan="7">Failed to load batches.</td></tr>`;
@@ -361,4 +361,121 @@ const hasMedicineError = document.querySelector("#addMedicineForm .errorMessage"
 if (hasMedicineError) {
     addMedicineDialog.showModal();
 }
+
+// ========================================
+// EDIT AND DELETE MEDICINE
+// ========================================
+const editMedicineDialog = document.getElementById("editMedicineDialog");
+const editMedicineForm = document.getElementById("editMedicineForm");
+const closeEditMedicineDialog = document.getElementById("closeEditMedicineDialog");
+const cancelEditMedicine = document.getElementById("cancelEditMedicine");
+
+let editingMedicineRow = null;
+
+closeEditMedicineDialog.addEventListener("click", () => editMedicineDialog.close());
+cancelEditMedicine.addEventListener("click", () => editMedicineDialog.close());
+editMedicineDialog.addEventListener("click", event => {
+    if (event.target === editMedicineDialog) editMedicineDialog.close();
+});
+
+function openEditMedicineDialog(row) {
+    editingMedicineRow = row;
+    document.getElementById("editGenericMedicineName").value = row.dataset.name;
+    document.getElementById("editMedicineBrand").value = row.dataset.brand;
+    document.getElementById("editDosageForm").value = row.dataset.dosageForm;
+    document.getElementById("editStrength").value = row.dataset.dosage;
+    document.getElementById("editCategory").value = row.dataset.category;
+    document.getElementById("editSellingPrice").value = row.dataset.price;
+    document.getElementById("editMinStockLevel").value = row.dataset.minStock;
+    editMedicineDialog.showModal();
+}
+
+function updateMedicineRow(row, medicine) {
+    row.dataset.name = medicine.genericMedicineName;
+    row.dataset.brand = medicine.medicineBrand;
+    row.dataset.dosageForm = medicine.dosageForm;
+    row.dataset.dosage = medicine.strength;
+    row.dataset.category = medicine.category;
+    row.dataset.price = medicine.sellingPrice;
+    row.dataset.minStock = medicine.minStockLevel;
+
+    const currentStock = row.cells[5].textContent.split("/")[0].trim();
+
+    row.cells[0].textContent = medicine.genericMedicineName;
+    row.cells[1].textContent = medicine.medicineBrand;
+    row.cells[2].textContent = medicine.strength;
+    row.cells[3].textContent = medicine.category;
+    row.cells[4].textContent = "\u20B1" + Number(medicine.sellingPrice).toFixed(2);
+    row.cells[5].textContent = `${currentStock} / ${medicine.minStockLevel}`;
+}
+
+// Edit and delete buttons (event delegation on the table body)
+medicineTableBody.addEventListener("click", async event => {
+    const editButton = event.target.closest(".editMedicineBtn");
+    const deleteButton = event.target.closest(".deleteMedicineBtn");
+    if (!editButton && !deleteButton) return;
+
+    const row = (editButton || deleteButton).closest(".medicineRow");
+
+    if (editButton) {
+        openEditMedicineDialog(row);
+        return;
+    }
+
+    const label = `${row.dataset.name} (${row.dataset.brand}, ${row.dataset.dosage})`;
+    if (!confirm(`Delete ${label}? This cannot be undone.`)) return;
+
+    try {
+        const response = await fetch(`/admin/medicines/${row.dataset.id}`, { method: "DELETE" });
+        await getResponseData(response);
+        row.remove();
+        displayMedicines(); // re-run pagination
+        alert("Medicine deleted successfully!");
+    } catch (error) {
+        console.error("Error deleting medicine:", error);
+        alert(error.message);
+    }
+});
+
+// Save edited medicine
+editMedicineForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!editingMedicineRow) return;
+
+    const formData = new FormData(editMedicineForm);
+    const medicine = {
+        genericMedicineName: formData.get("genericMedicineName"),
+        medicineBrand: formData.get("medicineBrand"),
+        dosageForm: formData.get("dosageForm"),
+        strength: formData.get("strength"),
+        category: formData.get("category"),
+        sellingPrice: Number(formData.get("sellingPrice")),
+        minStockLevel: Number(formData.get("minStockLevel"))
+    };
+
+    const updateButton = editMedicineForm.querySelector('button[type="submit"]');
+
+    try {
+        updateButton.disabled = true;
+        updateButton.textContent = "Updating...";
+
+        const response = await fetch(`/admin/medicines/${editingMedicineRow.dataset.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(medicine)
+        });
+
+        const updated = await getResponseData(response);
+        updateMedicineRow(editingMedicineRow, updated);
+        editMedicineDialog.close();
+        editingMedicineRow = null;
+        alert("Medicine updated successfully!");
+    } catch (error) {
+        console.error("Error updating medicine:", error);
+        alert(error.message);
+    } finally {
+        updateButton.disabled = false;
+        updateButton.textContent = "Update Medicine";
+    }
+});
 

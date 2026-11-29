@@ -21,4 +21,11 @@ public interface MedicineRepository extends JpaRepository<Medicine, Integer> {
             String dosageForm,
             String strength
     );
+
+    boolean existsByGenericMedicineNameAndMedicineBrandAndDosageFormAndStrengthAndMedicineIdNot(
+            String genericMedicineName,
+            String medicineBrand,
+            String dosageForm,
+            String strength,
+            Integer medicineId);
 }
