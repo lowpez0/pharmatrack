@@ -20,7 +20,8 @@ import pharmatrack.entity.User;
 import pharmatrack.service.SalesCheckoutService;
 import pharmatrack.service.UserService;
 
-import java.security.Principal;
+import jakarta.servlet.http.HttpServletRequest;
+import pharmatrack.auth.SessionUser;
 import java.util.Map;
 
 @RestController
@@ -43,26 +44,23 @@ public class SalesApiController {
     }
 
     @GetMapping("/me")
-    public StaffInfo me(Principal principal) {
-        User staff = userService.getUserByUsername(requireUsername(principal));
+    public StaffInfo me(HttpServletRequest httpRequest) {
+        User staff = userService.getUserByUsername(requireUsername(httpRequest));
         return new StaffInfo(staff.getUsername(), staff.getFullName());
     }
 
     @PostMapping("/checkout")
-    public Receipt checkout(@RequestBody CheckoutRequest request, Principal principal) {
-        return checkoutService.checkout(requireUsername(principal), request);
+    public Receipt checkout(@RequestBody CheckoutRequest request, HttpServletRequest httpRequest) {
+        return checkoutService.checkout(requireUsername(httpRequest), request);
     }
 
-    /**
-     * The one place that decides "who is the staff member".
-     * Works as-is once Spring Security login is set up (principal name = User.username).
-     * Until then, you can temporarily return a real username here to test.
-     */
-    private String requireUsername(Principal principal) {
-        if (principal == null) {
+    // The logged-in user comes from the session created at login
+    private String requireUsername(HttpServletRequest httpRequest) {
+        SessionUser user = SessionUser.from(httpRequest.getSession(false));
+        if (user == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Please log in first.");
         }
-        return principal.getName();
+        return user.username();
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

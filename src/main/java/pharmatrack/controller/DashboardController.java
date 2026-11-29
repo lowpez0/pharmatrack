@@ -4,9 +4,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class AdminReportsController {
-    @GetMapping("/reports")
-    public String reports() {
-        return "admin/reports/reports";
+public class DashboardController {
+    @GetMapping("/dashboard")
+    public String dashboard() {
+        return "admin/dashboard/dashboard";
     }
 }

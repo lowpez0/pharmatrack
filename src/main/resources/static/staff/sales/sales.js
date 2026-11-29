@@ -41,7 +41,7 @@
         let data = null;
         try { data = await res.json(); } catch (_) { /* empty or non-JSON body */ }
 
-        if (!res.ok) throw new Error(data?.message || `Request failed (${res.status}).`);
+        if (!res.ok) throw new Error(data?.message || data?.error || `Request failed (${res.status}).`);
         if (data === null) throw new Error('Unexpected response. Try logging in again.');
         return data;
     }
@@ -297,45 +297,21 @@
         setModal($('receiptModal'), true);
     }
 
+    // Simulated printing: no real print dialog, just button feedback
     function printReceipt() {
-        const r = state.lastReceipt;
-        if (!r) return;
+        const btn = $('printReceiptBtn');
+        if (btn.disabled) return;
 
-        const esc = s => String(s).replace(/[&<>"']/g,
-            c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        const rows = r.items.map(i =>
-            `<tr><td>${esc(i.name)} × ${i.quantity}</td><td class="r">${esc(peso.format(i.lineTotal))}</td></tr>`
-        ).join('');
+        btn.disabled = true;
+        btn.textContent = 'Printing...';
 
-        const win = window.open('', '_blank', 'width=380,height=640');
-        if (!win) {
-            alert('Allow pop-ups for this site to print the receipt.');
-            return;
-        }
-        win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Receipt</title>
-<style>
-body{font-family:monospace;font-size:13px;margin:16px}
-h1{font-size:16px;text-align:center;margin:0 0 4px}
-p{margin:2px 0;text-align:center}
-table{width:100%;border-collapse:collapse;margin-top:10px}
-td{padding:2px 0}
-.r{text-align:right}
-.sep td{border-top:1px dashed #000;padding-top:6px}
-</style></head><body>
-<h1>PharmaTrack</h1>
-<p>${esc(trxLabel(r.transactionId))}</p>
-<p>${esc(new Date(r.date).toLocaleString('en-PH'))}</p>
-<p>Handled by: ${esc(r.staffName)}</p>
-<table>${rows}
-<tr class="sep"><td>Total</td><td class="r">${esc(peso.format(r.total))}</td></tr>
-<tr><td>Amount Paid</td><td class="r">${esc(peso.format(r.amountPaid))}</td></tr>
-<tr><td>Change</td><td class="r">${esc(peso.format(r.change))}</td></tr>
-</table>
-<p style="margin-top:14px">Thank you!</p>
-</body></html>`);
-        win.document.close();
-        win.focus();
-        win.print();
+        setTimeout(() => {
+            btn.textContent = 'Receipt Printed \u2713';
+            setTimeout(() => {
+                btn.textContent = 'Print Receipt';
+                btn.disabled = false;
+            }, 1500);
+        }, 1200);
     }
 
     /* ---------- tabs and modals used by inline onclick handlers ---------- */
