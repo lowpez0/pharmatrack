@@ -129,21 +129,7 @@
     <div class="logo"></div>
 </aside>
 
-<nav>
-    <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
-
-    <section id="navcontainer">
-        <a href="/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
-        <a href="/medicines" class="currentTab"><i class="fas fa-capsules"></i>Medicines</a>
-        <a href="/orders"><i class="fas fa-truck"></i>Orders</a>
-        <a href="/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
-        <a href="/reports"><i class="fas fa-chart-line"></i>Reports</a>
-        <a href="/users"><i class="fas fa-user"></i>Users</a>
-        <button class="logoutbtn">
-            <i class="fas fa-right-from-bracket"></i>Log Out
-        </button>
-    </section>
-</nav>
+<nav th:replace="~{fragments/nav :: nav('orders')}"></nav>
 
 <main>
     <section class="content">

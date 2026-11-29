@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/admin/medicines/{medicineId}/batches")
+@RequestMapping("/medicines/{medicineId}/batches")
 public class BatchController {
 
     private final BatchService batchService;

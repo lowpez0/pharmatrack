@@ -189,3 +189,23 @@ main section > div, main section form{
         transform: scale(80%);
     }
 }
+
+.roles button.selected {
+    border-color: #a61d1d;
+    box-shadow: 0 0 0 1px #a61d1d;
+    background: #f3dcdc;
+    font-weight: 600;
+}
+
+.signInForm .loginError {
+    display: none;
+    max-width: 300px;
+    margin: 0 0 10px;
+    color: #a61d1d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signInForm .loginError.show {
+    display: block;
+}

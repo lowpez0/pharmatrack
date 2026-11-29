@@ -139,7 +139,7 @@ async function openOrderItems(row) {
     orderItemsDialog.showModal();
 
     try {
-        const response = await fetch(`/admin/orders/${row.dataset.id}/items`);
+        const response = await fetch(`/orders/${row.dataset.id}/items`);
         const items = await getResponseData(response);
         if (selectedOrderRow !== row) return; // another order was opened meanwhile
 
@@ -215,7 +215,7 @@ statusForm.addEventListener("submit", async event => {
         submitButton.disabled = true;
         submitButton.textContent = "Updating...";
 
-        const response = await fetch(`/admin/orders/${editingOrderRow.dataset.id}/status`, {
+        const response = await fetch(`/orders/${editingOrderRow.dataset.id}/status`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ status: orderStatusSelect.value })
@@ -320,7 +320,7 @@ addOrderForm.addEventListener("submit", async event => {
         saveOrderBtn.disabled = true;
         saveOrderBtn.textContent = "Saving...";
 
-        const response = await fetch("/admin/orders", {
+        const response = await fetch("/orders", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(order)

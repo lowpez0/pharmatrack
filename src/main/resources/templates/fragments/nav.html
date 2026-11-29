@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="nav(active)">
+    <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+
+    <section id="navcontainer">
+        <a th:if="${allowedPages.contains('/dashboard')}" th:href="@{/dashboard}"
+           th:classappend="${active == 'dashboard'} ? 'currentTab'"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a th:if="${allowedPages.contains('/medicines')}" th:href="@{/medicines}"
+           th:classappend="${active == 'medicines'} ? 'currentTab'"><i class="fas fa-capsules"></i>Medicines</a>
+        <a th:if="${allowedPages.contains('/orders')}" th:href="@{/orders}"
+           th:classappend="${active == 'orders'} ? 'currentTab'"><i class="fas fa-truck"></i>Orders</a>
+        <a th:if="${allowedPages.contains('/sales')}" th:href="@{/sales}"
+           th:classappend="${active == 'sales'} ? 'currentTab'"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a th:if="${allowedPages.contains('/reports')}" th:href="@{/reports}"
+           th:classappend="${active == 'reports'} ? 'currentTab'"><i class="fas fa-chart-line"></i>Reports</a>
+        <a th:if="${allowedPages.contains('/users')}" th:href="@{/users}"
+           th:classappend="${active == 'users'} ? 'currentTab'"><i class="fas fa-user"></i>Users</a>
+
+        <form th:action="@{/logout}" method="post" onsubmit="return confirm('Are you sure you want to log out?')">
+            <button type="submit" class="logoutbtn"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        </form>
+    </section>
+</nav>
+
+</body>
+</html>

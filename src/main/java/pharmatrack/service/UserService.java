@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import pharmatrack.entity.User;
 import pharmatrack.entity.enums.AccountStatus;
 import pharmatrack.repository.UserRepository;
+import pharmatrack.entity.enums.UserRole;
 
 import java.util.List;
 
@@ -95,5 +96,32 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(newPassword));
 
         userRepo.save(user);
+    }
+
+    public User authenticate(String username, String rawPassword, UserRole selectedRole) {
+        final String invalid = "Invalid username or password.";
+
+        if (username == null || username.isBlank() || rawPassword == null || rawPassword.isEmpty()) {
+            throw new IllegalArgumentException(invalid);
+        }
+        if (selectedRole == null) {
+            throw new IllegalArgumentException("Please select a role.");
+        }
+
+        User user = userRepo.findByUsername(username.trim())
+                .orElseThrow(() -> new IllegalArgumentException(invalid));
+
+        if (!passwordEncoder.matches(rawPassword, user.getPassword())) {
+            throw new IllegalArgumentException(invalid);
+        }
+        // These two only show after the password is correct, so they don't reveal which usernames exist
+        if (user.getAccountStatus() != AccountStatus.ACTIVE) {
+            throw new IllegalArgumentException("This account is inactive. Please contact an administrator.");
+        }
+        if (user.getRole() != selectedRole) {
+            throw new IllegalArgumentException("The selected role doesn't match this account.");
+        }
+
+        return user;
     }
 }

@@ -161,7 +161,7 @@ async function loadBatches() {
     batchPagination.style.display = "none";
 
     try {
-        const response = await fetch(`/admin/medicines/${selectedMedicineId}/batches`);
+        const response = await fetch(`/medicines/${selectedMedicineId}/batches`);
         currentBatches = await getResponseData(response);
         batchPaginator.render();
 
@@ -278,7 +278,7 @@ batchTableBody.addEventListener("click", async event => {
     if (deleteButton) {
         if (!confirm("Are you sure you want to delete this batch?")) return;
         try {
-            const response = await fetch(`/admin/medicines/${selectedMedicineId}/batches/${batchId}`, { method: "DELETE" });
+            const response = await fetch(`/medicines/${selectedMedicineId}/batches/${batchId}`, { method: "DELETE" });
             await getResponseData(response);
             alert("Batch deleted successfully!");
             await loadBatches();
@@ -314,7 +314,7 @@ editBatchForm.addEventListener("submit", async event => {
         updateButton.disabled = true;
         updateButton.textContent = "Updating...";
 
-        const response = await fetch(`/admin/medicines/${selectedMedicineId}/batches/${selectedBatchId}`, {
+        const response = await fetch(`/medicines/${selectedMedicineId}/batches/${selectedBatchId}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(batch)
@@ -375,7 +375,7 @@ addBatchForm.addEventListener("submit", async event => {
         saveBatchBtn.disabled = true;
         saveBatchBtn.textContent = "Saving...";
 
-        const response = await fetch(`/admin/medicines/${selectedMedicineId}/batches`, {
+        const response = await fetch(`/medicines/${selectedMedicineId}/batches`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(batch)
@@ -488,7 +488,7 @@ medicineTableBody.addEventListener("click", async event => {
     if (!confirm(`Delete ${label}? This cannot be undone.`)) return;
 
     try {
-        const response = await fetch(`/admin/medicines/${row.dataset.id}`, { method: "DELETE" });
+        const response = await fetch(`/medicines/${row.dataset.id}`, { method: "DELETE" });
         await getResponseData(response);
         row.remove();
         medicinePaginator.render(); // stays on the current page, steps back if it became empty
@@ -521,7 +521,7 @@ editMedicineForm.addEventListener("submit", async event => {
         updateButton.disabled = true;
         updateButton.textContent = "Updating...";
 
-        const response = await fetch(`/admin/medicines/${editingMedicineRow.dataset.id}`, {
+        const response = await fetch(`/medicines/${editingMedicineRow.dataset.id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(medicine)
