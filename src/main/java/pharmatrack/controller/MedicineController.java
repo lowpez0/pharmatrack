@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import java.util.Map;
 
 @Controller
-@RequestMapping("/admin/medicines")
+@RequestMapping("/medicines")
 public class MedicineController {
 
     private final MedicineService medicineService;

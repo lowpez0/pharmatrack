@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class AdminDashboardController {
-    @GetMapping("/admin/dashboard")
+    @GetMapping("/dashboard")
     public String dashboard() {
         return "admin/dashboard/dashboard";
     }

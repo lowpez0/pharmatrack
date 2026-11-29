@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 @Controller
-@RequestMapping("/admin/orders")
+@RequestMapping("/orders")
 public class OrderController {
 
     private final MedicineOrderService orderService;

@@ -28,15 +28,15 @@
     <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
 
     <section id="navcontainer">
-        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
-        <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
-        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
-        <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
-        <a href="/staff/sales" class="currentTab"><i class="fas fa-shopping-cart"></i>Sales</a>
-        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
-        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
-        <a href="/staff/profile"><i class="fas fa-user"></i>Profile</a>
-        <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        <a href="/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/medicines" class="currentTab"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/users"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn">
+            <i class="fas fa-right-from-bracket"></i>Log Out
+        </button>
     </section>
 </nav>
 
@@ -208,7 +208,7 @@
         </div>
     </section>
 </main>
-
+<script src="/shared/navigation.js"></script>
 </body>
 
 </html>

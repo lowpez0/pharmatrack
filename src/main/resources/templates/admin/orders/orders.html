@@ -133,14 +133,15 @@
     <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
 
     <section id="navcontainer">
-        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
-        <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
-        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
-        <a href="/admin/orders" class="currentTab"><i class="fas fa-truck"></i>Orders</a>
-        <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
-        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
-        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
-        <button class="logoutbtn"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+        <a href="/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/medicines" class="currentTab"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/users"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn">
+            <i class="fas fa-right-from-bracket"></i>Log Out
+        </button>
     </section>
 </nav>
 
@@ -204,5 +205,6 @@
 </main>
 
 <script th:src="@{/admin/orders/orders.js}"></script>
+<script src="/shared/navigation.js"></script>
 </body>
 </html>

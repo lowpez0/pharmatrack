@@ -9,7 +9,7 @@ import pharmatrack.entity.enums.UserRole;
 import pharmatrack.service.UserService;
 
 @Controller
-@RequestMapping("/admin/users")
+@RequestMapping("/users")
 public class UserController {
     private final UserService userService;
 

@@ -13,7 +13,7 @@ public class SalesController {
         this.salesService = salesService;
     }
 
-    @GetMapping("/admin/sales")
+    @GetMapping("/sales")
     public String adminSales(Model model) {
         model.addAttribute("transactions", salesService.getAllSalesTransactionsByDateDesc());
         return "staff/sales/sales";
