@@ -323,21 +323,8 @@
         setModal(modal, opening);
     }
 
-    // #content1 / #content2 swap the "content" and "hideContent" classes
-    function salesHistoryShow() {
-        const sales = $('content1');
-        const history = $('content2');
-        const showingSales = sales.classList.contains('content');
-        const [toShow, toHide] = showingSales ? [history, sales] : [sales, history];
-
-        toShow.classList.remove('hideContent');
-        toShow.classList.add('content');
-        toHide.classList.remove('content');
-        toHide.classList.add('hideContent');
-    }
-
     window.delOrder = delOrder;
-    window.salesHistoryShow = salesHistoryShow;
+
 
     /* ---------- wiring ---------- */
 

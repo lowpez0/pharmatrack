@@ -9,6 +9,15 @@ import pharmatrack.entity.User;
 import pharmatrack.repository.SalesTransactionRepository;
 import pharmatrack.repository.UserRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import pharmatrack.dto.SaleDtos.HistoryPage;
+import pharmatrack.dto.SaleDtos.HistoryRow;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -70,8 +79,43 @@ public class SalesTransactionService {
         return salesTransactionRepo.save(existingTransaction);
     }
 
-    public void deleteSalesTransaction(Integer transactionId) {
-        salesTransactionRepo.delete(getSalesTransactionById(transactionId));
+    @Transactional(readOnly = true)
+    public HistoryPage getHistory(Integer userId, boolean includeTotals, String period, int page, int size) {
+        LocalDateTime from = periodStart(period);
+        Pageable pageable = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 50));
+
+        Page<SalesTransaction> result = salesTransactionRepo.findHistory(userId, from, pageable);
+
+        List<HistoryRow> rows = result.getContent().stream()
+                .map(t -> new HistoryRow(
+                        t.getTransactionId(),
+                        t.getTransactionDt(),
+                        t.getUser().getFullName(),
+                        t.getAmount()))
+                .toList();
+
+        BigDecimal totalSales = null;
+        Long itemsSold = null;
+        if (includeTotals) {
+            BigDecimal sum = salesTransactionRepo.sumAmount(userId, from);
+            Long items = salesTransactionRepo.sumItemsSold(userId, from);
+            totalSales = sum == null ? BigDecimal.ZERO : sum;
+            itemsSold = items == null ? 0L : items;
+        }
+
+        return new HistoryPage(rows, result.getNumber(), result.getTotalPages(),
+                result.getTotalElements(), totalSales, itemsSold);
+    }
+
+    private LocalDateTime periodStart(String period) {
+        LocalDate today = LocalDate.now();
+        String p = period == null ? "all" : period.toLowerCase();
+        return switch (p) {
+            case "today" -> today.atStartOfDay();
+            case "week" -> today.minusDays(6).atStartOfDay();   // today + previous 6 days
+            case "month" -> today.minusDays(29).atStartOfDay(); // today + previous 29 days
+            default -> LocalDateTime.of(2000, 1, 1, 0, 0);      // "all"
+        };
     }
 
     private void validateAmount(BigDecimal amount) {

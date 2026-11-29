@@ -19,9 +19,14 @@ public class SalesController {
         return "staff/sales/sales";
     }
 
-    @GetMapping("/staff/sales")
+    @GetMapping("/admin/sales")
     public String staffSales(Model model) {
         model.addAttribute("transactions", salesService.getAllSalesTransactionsByDateDesc());
-        return "staff/sales/sales";
+        return "admin/sales/sales";
+    }
+
+    @GetMapping("/sales/history")
+    public String salesHistory() {
+        return "admin/sales/history";
     }
 }

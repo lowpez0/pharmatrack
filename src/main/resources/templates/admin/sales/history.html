@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack Sales History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/shared/base.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/admin/sales/sales.css">
+    <link rel="stylesheet" href="/staff/sales/history.css">
+    <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
+    <script src="/staff/sales/history.js" defer></script>
+</head>
+
+<body>
+
+<aside id="mainFrame1">
+    <div class="logo"></div>
+</aside>
+
+<nav th:replace="~{fragments/nav :: nav('sales')}"></nav>
+
+<main>
+    <section class="content"
+             th:with="isAdmin=${currentUser.role().name() == 'ADMIN'}"
+             th:classappend="${!isAdmin} ? 'employeeView'">
+        <h1>Sales History</h1>
+        <a id="backBtn" href="/sales"><i class="fas fa-arrow-left"></i> Back</a>
+
+        <div id="totalTransaction">
+            <h2>Total Transaction</h2>
+            <data id="totalTransactionValue">0</data>
+            <p>from selected period</p>
+        </div>
+
+        <div id="itemsSold" th:if="${isAdmin}">
+            <h2>Items Sold</h2>
+            <data id="itemsSoldValue">0</data>
+            <p>from selected period</p>
+        </div>
+
+        <div id="totalSales" th:if="${isAdmin}">
+            <h2>Total Sales</h2>
+            <data id="totalSalesValue">₱0.00</data>
+            <p>from selected period</p>
+        </div>
+
+        <div id="searchTransaction">
+            <h2>Search Transaction</h2>
+            <p>Date Filter</p>
+            <div id="dateBtn">
+                <button type="button" id="allBtn" data-period="all" class="active">All</button>
+                <button type="button" id="todayBtn" data-period="today">Today</button>
+                <button type="button" id="weekBtn" data-period="week">Week</button>
+                <button type="button" id="monthBtn" data-period="month">Month</button>
+            </div>
+        </div>
+
+        <div id="transactionManagement">
+            <h2>Transaction Records</h2>
+            <div id="transactionTable">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Employee</th>
+                        <th>Amount</th>
+                    </tr>
+                    </thead>
+                    <tbody id="transactionBody"></tbody>
+                </table>
+            </div>
+
+            <div id="pageButtons">
+                <button type="button" id="prevBtn">Previous</button>
+                <span id="currBtn">1</span>
+                <span id="pageTotal">of 1</span>
+                <button type="button" id="nextBtn">Next</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

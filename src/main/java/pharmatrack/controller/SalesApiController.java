@@ -19,6 +19,9 @@ import pharmatrack.dto.SaleDtos.StaffInfo;
 import pharmatrack.entity.User;
 import pharmatrack.service.SalesCheckoutService;
 import pharmatrack.service.UserService;
+import pharmatrack.dto.SaleDtos.HistoryPage;
+import pharmatrack.entity.enums.UserRole;
+import pharmatrack.service.SalesTransactionService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import pharmatrack.auth.SessionUser;
@@ -30,10 +33,25 @@ public class SalesApiController {
 
     private final SalesCheckoutService checkoutService;
     private final UserService userService;
+    private final SalesTransactionService salesTransactionService;
 
-    public SalesApiController(SalesCheckoutService checkoutService, UserService userService) {
+    public SalesApiController(SalesCheckoutService checkoutService,
+                              UserService userService,
+                              SalesTransactionService salesTransactionService) {
         this.checkoutService = checkoutService;
         this.userService = userService;
+        this.salesTransactionService = salesTransactionService;
+    }
+
+    // Admins get every transaction plus the totals. Employees only get their own, totals stay null.
+    @GetMapping("/history")
+    public HistoryPage history(@RequestParam(defaultValue = "all") String period,
+                               @RequestParam(defaultValue = "0") int page,
+                               @RequestParam(defaultValue = "5") int size,
+                               HttpServletRequest httpRequest) {
+        SessionUser user = requireUser(httpRequest);
+        boolean admin = user.role() == UserRole.ADMIN;
+        return salesTransactionService.getHistory(admin ? null : user.userId(), admin, period, page, size);
     }
 
     @GetMapping("/medicines")
@@ -54,13 +72,16 @@ public class SalesApiController {
         return checkoutService.checkout(requireUsername(httpRequest), request);
     }
 
-    // The logged-in user comes from the session created at login
-    private String requireUsername(HttpServletRequest httpRequest) {
+    private SessionUser requireUser(HttpServletRequest httpRequest) {
         SessionUser user = SessionUser.from(httpRequest.getSession(false));
         if (user == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Please log in first.");
         }
-        return user.username();
+        return user;
+    }
+
+    private String requireUsername(HttpServletRequest httpRequest) {
+        return requireUser(httpRequest).username();
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

@@ -1,0 +1,116 @@
+/* Back button, top right of the white card */
+#backBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    height: 28px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #a61d1d;
+    border: 1px solid #252525;
+    border-radius: 100px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#backBtn:hover {
+    filter: brightness(95%);
+}
+
+/* Employees only get one card, so let it span the row */
+.employeeView #totalTransaction {
+    width: 100%;
+}
+
+/* Slimmer top cards so the records table gets more room on laptop screens */
+#totalTransaction, #itemsSold, #totalSales {
+    height: 20%;
+    min-height: 130px;
+}
+
+#totalTransaction > data, #itemsSold > data, #totalSales > data,
+#totalTransaction > p, #itemsSold > p, #totalSales > p {
+    height: auto;
+}
+
+#searchTransaction {
+    height: 20%;
+    min-height: 130px;
+}
+
+/* Date filter: grey until selected */
+#dateBtn button {
+    background: #ababab;
+    cursor: pointer;
+}
+
+#dateBtn button.active {
+    background: #a61d1d;
+}
+
+/* Records card: title, scrolling table, pager underneath (no overlap) */
+#transactionManagement {
+    height: 50%;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+#transactionManagement #transactionTable {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+}
+
+#transactionTable table {
+    border-spacing: 0 6px;
+}
+
+#transactionTable tr {
+    height: 34px;
+}
+
+#transactionTable td {
+    padding: 4px 10px;
+}
+
+#transactionTable th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #efefef;
+}
+
+/* Pager sits in the flow under the table instead of floating bottom-right */
+#transactionManagement #pageButtons {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+#pageButtons #currBtn {
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#pageTotal {
+    color: #616161;
+    font-size: 14px;
+}
+
+#pageButtons button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

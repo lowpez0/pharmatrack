@@ -46,4 +46,18 @@ public final class SaleDtos {
 
     public record StaffInfo(String username, String fullName) {
     }
+
+    public record HistoryRow(int transactionId,
+                             LocalDateTime date,
+                             String employeeName,
+                             BigDecimal amount) {
+    }
+
+    public record HistoryPage(List<HistoryRow> content,
+                              int page,
+                              int totalPages,
+                              long totalElements,   // = total transactions for the period
+                              BigDecimal totalSales, // null for employees
+                              Long itemsSold) {      // null for employees
+    }
 }
