@@ -1,13 +1,99 @@
 // ========================================
+// PAGINATION HELPER (shared by both tables)
+// ========================================
+function createPaginator({
+    rowsPerPage,
+    getTotal,
+    showPage,
+    prevBtn,
+    nextBtn,
+    numbersEl,
+    container = null,
+    hideWhenSinglePage = false
+}) {
+    let currentPage = 1;
+
+    // Shows first, last, and current +/- 1; "…" fills larger gaps
+    function getPageList(totalPages) {
+        const shown = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+        const pages = [...shown]
+            .filter(page => page >= 1 && page <= totalPages)
+            .sort((a, b) => a - b);
+
+        const result = [];
+        pages.forEach((page, index) => {
+            if (index > 0) {
+                const gap = page - pages[index - 1];
+                if (gap === 2) result.push(page - 1);
+                else if (gap > 2) result.push("…");
+            }
+            result.push(page);
+        });
+        return result;
+    }
+
+    function goTo(page) {
+        currentPage = page;
+        render();
+    }
+
+    function render() {
+        const totalPages = Math.max(1, Math.ceil(getTotal() / rowsPerPage));
+        currentPage = Math.min(Math.max(currentPage, 1), totalPages);
+
+        const start = (currentPage - 1) * rowsPerPage;
+        showPage(start, start + rowsPerPage);
+
+        numbersEl.innerHTML = "";
+        getPageList(totalPages).forEach(page => {
+            if (page === "…") {
+                const gap = document.createElement("span");
+                gap.className = "pageEllipsis";
+                gap.textContent = "…";
+                numbersEl.appendChild(gap);
+                return;
+            }
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = page;
+            if (page === currentPage) button.classList.add("active");
+            button.addEventListener("click", () => goTo(page));
+            numbersEl.appendChild(button);
+        });
+
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+
+        if (container) {
+            container.style.display = hideWhenSinglePage && totalPages <= 1 ? "none" : "";
+        }
+    }
+
+    prevBtn.addEventListener("click", () => goTo(currentPage - 1));
+    nextBtn.addEventListener("click", () => goTo(currentPage + 1));
+
+    return {
+        render,
+        reset() {
+            currentPage = 1;
+        }
+    };
+}
+
+// ========================================
 // BATCH DIALOG
 // ========================================
 const batchDialog = document.getElementById("batchDialog");
 const closeDialog = document.getElementById("closeDialog");
 const batchTableBody = document.getElementById("batchTableBody");
+const batchPagination = document.getElementById("batchPagination");
+
+const BATCH_ROWS_PER_PAGE = 5;
 
 let selectedMedicineRow = null;
 let selectedMedicineId = null;
 let selectedBatchId = null;
+let currentBatches = [];
 
 async function getResponseData(response) {
     const result = await response.json();
@@ -15,51 +101,69 @@ async function getResponseData(response) {
     return result;
 }
 
+// Draws only the batches for the current page
+function renderBatchRows(start, end) {
+    batchTableBody.innerHTML = "";
+
+    if (currentBatches.length === 0) {
+        batchTableBody.innerHTML = `<tr><td colspan="7">No batches found.</td></tr>`;
+        return;
+    }
+
+    currentBatches.slice(start, end).forEach(batch => {
+        const row = document.createElement("tr");
+        [
+            batch.batchNumber,
+            batch.quantityReceived,
+            batch.quantityRemaining,
+            batch.supplier,
+            batch.expiryDate,
+            batch.dateReceived
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actionsCell = document.createElement("td");
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.classList.add("editBatchBtn");
+        editButton.dataset.batchId = batch.batchId;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.classList.add("deleteBatchBtn");
+        deleteButton.dataset.batchId = batch.batchId;
+
+        actionsCell.append(editButton, deleteButton);
+        row.appendChild(actionsCell);
+        batchTableBody.appendChild(row);
+    });
+}
+
+const batchPaginator = createPaginator({
+    rowsPerPage: BATCH_ROWS_PER_PAGE,
+    getTotal: () => currentBatches.length,
+    showPage: renderBatchRows,
+    prevBtn: document.getElementById("batchPrevBtn"),
+    nextBtn: document.getElementById("batchNextBtn"),
+    numbersEl: document.getElementById("batchPageNumbers"),
+    container: batchPagination,
+    hideWhenSinglePage: true
+});
+
 async function loadBatches() {
     if (!selectedMedicineId) return;
     batchTableBody.innerHTML = `<tr><td colspan="7">Loading batches...</td></tr>`;
+    batchPagination.style.display = "none";
 
     try {
         const response = await fetch(`/admin/medicines/${selectedMedicineId}/batches`);
-        const batches = await getResponseData(response);
-        batchTableBody.innerHTML = "";
-
-        if (batches.length === 0) {
-            batchTableBody.innerHTML = `<tr><td colspan="7">No batches found.</td></tr>`;
-        } else {
-            batches.forEach(batch => {
-                const row = document.createElement("tr");
-                [
-                    batch.batchNumber,
-                    batch.quantityReceived,
-                    batch.quantityRemaining,
-                    batch.supplier,
-                    batch.expiryDate,
-                    batch.dateReceived
-                ].forEach(value => {
-                    const cell = document.createElement("td");
-                    cell.textContent = value;
-                    row.appendChild(cell);
-                });
-
-                const actionsCell = document.createElement("td");
-                const editButton = document.createElement("button");
-                editButton.type = "button";
-                editButton.textContent = "Edit";
-                editButton.classList.add("editBatchBtn");
-                editButton.dataset.batchId = batch.batchId;
-
-                const deleteButton = document.createElement("button");
-                deleteButton.type = "button";
-                deleteButton.textContent = "Delete";
-                deleteButton.classList.add("deleteBatchBtn");
-                deleteButton.dataset.batchId = batch.batchId;
-
-                actionsCell.append(editButton, deleteButton);
-                row.appendChild(actionsCell);
-                batchTableBody.appendChild(row);
-            });
-        }
+        currentBatches = await getResponseData(response);
+        batchPaginator.render();
 
         const today = new Date();
         const todayString = [
@@ -68,14 +172,16 @@ async function loadBatches() {
             String(today.getDate()).padStart(2, "0")
         ].join("-");
 
-        const totalStock = batches
+        const totalStock = currentBatches
             .filter(batch => batch.quantityRemaining > 0 && batch.expiryDate >= todayString)
             .reduce((total, batch) => total + batch.quantityRemaining, 0);
 
         selectedMedicineRow.cells[5].textContent = `${totalStock} / ${selectedMedicineRow.dataset.minStock}`;
     } catch (error) {
         console.error("Error loading batches:", error);
+        currentBatches = [];
         batchTableBody.innerHTML = `<tr><td colspan="7">Failed to load batches.</td></tr>`;
+        batchPagination.style.display = "none";
     }
 }
 
@@ -89,6 +195,8 @@ document.querySelectorAll(".medicineRow").forEach(row => {
 
         document.getElementById("dialogMedicineName").textContent = row.dataset.name;
         document.getElementById("dialogMedicineDetails").textContent = `${row.dataset.brand} | ${row.dataset.dosage} | ${row.dataset.category}`;
+
+        batchPaginator.reset(); // always start at page 1 for a newly opened medicine
         batchDialog.showModal();
         await loadBatches();
     });
@@ -157,16 +265,13 @@ batchTableBody.addEventListener("click", async event => {
     const batchId = (editButton || deleteButton).dataset.batchId;
 
     if (editButton) {
-        try {
-            const response = await fetch(`/admin/medicines/${selectedMedicineId}/batches`);
-            const batches = await getResponseData(response);
-            const batch = batches.find(item => String(item.batchId) === String(batchId));
-            if (!batch) throw new Error("Batch not found.");
-            openEditBatchDialog(batch);
-        } catch (error) {
-            console.error("Error retrieving batch:", error);
-            alert(error.message);
+        // The full list is already loaded, so no extra request is needed
+        const batch = currentBatches.find(item => String(item.batchId) === String(batchId));
+        if (!batch) {
+            alert("Batch not found.");
+            return;
         }
+        openEditBatchDialog(batch);
         return;
     }
 
@@ -294,65 +399,22 @@ addBatchForm.addEventListener("submit", async event => {
 // ========================================
 // MEDICINE TABLE PAGINATION
 // ========================================
-const rowsPerPage = 10;
-let currentPage = 1;
-
 const medicineTableBody = document.querySelector("#medicineTable tbody");
-const pageNumbers = document.getElementById("pageNumbers");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
 
-function displayMedicines() {
-    const rows = Array.from(medicineTableBody.querySelectorAll(".medicineRow"));
-    const totalPages = Math.ceil(rows.length / rowsPerPage);
-    currentPage = Math.max(1, Math.min(currentPage, totalPages || 1));
-
-    const start = (currentPage - 1) * rowsPerPage;
-    const end = start + rowsPerPage;
-
-    rows.forEach((row, index) => {
-        row.style.display = index >= start && index < end ? "" : "none";
-    });
-
-    updatePageButtons(totalPages);
-}
-
-function updatePageButtons(totalPages) {
-    pageNumbers.innerHTML = "";
-
-    for (let page = 1; page <= totalPages; page++) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = page;
-        if (page === currentPage) button.classList.add("active");
-        button.addEventListener("click", () => {
-            currentPage = page;
-            displayMedicines();
+const medicinePaginator = createPaginator({
+    rowsPerPage: 9,
+    getTotal: () => medicineTableBody.querySelectorAll(".medicineRow").length,
+    showPage: (start, end) => {
+        medicineTableBody.querySelectorAll(".medicineRow").forEach((row, index) => {
+            row.style.display = index >= start && index < end ? "" : "none";
         });
-        pageNumbers.appendChild(button);
-    }
-
-    prevBtn.disabled = currentPage === 1;
-    nextBtn.disabled = currentPage === totalPages || totalPages === 0;
-}
-
-prevBtn.addEventListener("click", () => {
-    if (currentPage > 1) {
-        currentPage--;
-        displayMedicines();
-    }
+    },
+    prevBtn: document.getElementById("prevBtn"),
+    nextBtn: document.getElementById("nextBtn"),
+    numbersEl: document.getElementById("pageNumbers")
 });
 
-nextBtn.addEventListener("click", () => {
-    const totalRows = medicineTableBody.querySelectorAll(".medicineRow").length;
-    const totalPages = Math.ceil(totalRows / rowsPerPage);
-    if (currentPage < totalPages) {
-        currentPage++;
-        displayMedicines();
-    }
-});
-
-displayMedicines();
+medicinePaginator.render();
 
 // ========================================
 // DUPLICATE MEDICINE ERROR
@@ -429,7 +491,7 @@ medicineTableBody.addEventListener("click", async event => {
         const response = await fetch(`/admin/medicines/${row.dataset.id}`, { method: "DELETE" });
         await getResponseData(response);
         row.remove();
-        displayMedicines(); // re-run pagination
+        medicinePaginator.render(); // stays on the current page, steps back if it became empty
         alert("Medicine deleted successfully!");
     } catch (error) {
         console.error("Error deleting medicine:", error);
@@ -478,4 +540,3 @@ editMedicineForm.addEventListener("submit", async event => {
         updateButton.textContent = "Update Medicine";
     }
 });
-

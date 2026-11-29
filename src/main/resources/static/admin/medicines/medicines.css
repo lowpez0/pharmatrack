@@ -19,7 +19,6 @@
     margin-right: 45px;
 }
 
-
 .medicines {
     width: 100%;
     height: 87.5%;
@@ -34,12 +33,10 @@
     overflow: auto;
 }
 
-#batchManagement tr th, #batchManagement tr td {
+#batchManagement tr th,
+#batchManagement tr td {
     text-align: center;
 }
-
-
-/* Medicine row action buttons */
 
 .actionButtons {
     white-space: nowrap;
@@ -63,8 +60,6 @@
     background: #7f1515;
 }
 
-/* Expandable batch section */
-
 .batchSection td {
     background: #f4f4f4 !important;
     padding: 20px !important;
@@ -84,8 +79,6 @@
     margin: 20px 0 12px;
     font-size: 15px;
 }
-
-/* Batch table */
 
 .batchTable {
     width: 100%;
@@ -109,8 +102,6 @@
     background: white;
     border-bottom: 1px solid #ddd;
 }
-
-/* Batch form */
 
 .batchInputs {
     display: grid;
@@ -158,7 +149,6 @@
         grid-template-columns: repeat(2, minmax(120px, 1fr));
     }
 }
-
 
 #batchDialog {
     width: 85%;
@@ -233,10 +223,6 @@
     border-bottom: 1px solid #ddd;
 }
 
-
-
-/* Clickable medicine rows */
-
 .medicineRow {
     cursor: pointer;
 }
@@ -252,8 +238,6 @@
 .medicineRow:active td {
     background-color: #e5c2c2 !important;
 }
-
-/* Add Batch Dialog */
 
 #addBatchDialog {
     width: 90%;
@@ -328,9 +312,6 @@
         grid-template-columns: 1fr;
     }
 }
-
-
-/* ADD MEDICINE DIALOG */
 
 #addMedicineDialog {
     width: 90%;
@@ -423,11 +404,6 @@
     }
 }
 
-
-/* ========================================
-   MEDICINES PAGE HEADER
-======================================== */
-
 .pageHeader {
     display: flex;
     align-items: center;
@@ -465,11 +441,6 @@
     transform: scale(0.97);
 }
 
-
-/* ========================================
-   MEDICINE TABLE
-======================================== */
-
 #medTable {
     width: 100%;
     overflow-x: auto;
@@ -478,11 +449,6 @@
 #medicineTable {
     width: 100%;
 }
-
-
-/* ========================================
-   PAGINATION
-======================================== */
 
 #pageButtons {
     width: 100%;
@@ -530,11 +496,6 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
-
-
-/* ========================================
-   RESPONSIVE
-======================================== */
 
 @media (max-width: 600px) {
     .pageHeader {
@@ -586,5 +547,97 @@
     color: #b91c1c;
 }
 
+#medicineTable {
+    border-spacing: 0 6px;
+}
 
+#medicineTable tr {
+    height: 34px;
+}
 
+#medicineTable td {
+    padding: 4px 10px;
+}
+
+#medicineTable .rowActions button {
+    width: 26px;
+    height: 26px;
+}
+
+.content > .pageHeader,
+.content > .medicines {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.content > #pageButtons {
+    padding: 10px 0 0;
+    position: absolute;
+    left: 0;
+    bottom: 12px;
+}
+
+.content > .medicines {
+    max-height: calc(95vh - 200px);
+    overflow-y: auto;
+}
+
+.content > .pageHeader {
+    margin: 0;
+}
+
+.pageHeader h1 {
+    margin: 0;
+}
+
+#batchDialog #batchPagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+#batchDialog #batchPageNumbers {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+}
+
+#batchDialog #batchPagination button {
+    width: auto;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 10px;
+    border: 1px solid #ababab;
+    border-radius: 6px;
+    background: #d9d9d9;
+    color: #252525;
+    cursor: pointer;
+}
+
+#batchDialog #batchPagination button:hover:not(:disabled) {
+    filter: brightness(95%);
+}
+
+#batchDialog #batchPagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+#batchDialog #batchPagination button.active {
+    background: #a61d1d;
+    border-color: #000000;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#batchDialog .pageEllipsis {
+    margin: 0 4px;
+    color: #616161;
+}
