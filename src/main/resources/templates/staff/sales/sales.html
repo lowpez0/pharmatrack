@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSRF token for the fetch() calls. Only filled in when Spring Security + Thymeleaf are active. -->
+    <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
     <title>PharmaTrack Staff Sales</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
     <link rel="stylesheet" href="/shared/base.css">
@@ -15,222 +18,196 @@
 
 <body>
 
-    <aside id="mainFrame1">
-        <div class="logo"></div>
-    </aside>
+<aside id="mainFrame1">
+    <div class="logo"></div>
+</aside>
 
 <!--- NAVIGATION BAR --->
 
-    <nav>
-        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+<nav>
+    <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
 
-        <section id="navcontainer">
-            <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
-            <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
-            <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
-            <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
-            <a href="/staff/sales" class="currentTab"><i class="fas fa-shopping-cart"></i>Sales</a>
-            <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
-            <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
-            <a href="/staff/profile"><i class="fas fa-user"></i>Profile</a>
-            <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
-        </section>
-    </nav>
+    <section id="navcontainer">
+        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+        <a href="/admin/orders"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/staff/sales" class="currentTab"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
+        <a href="/staff/profile"><i class="fas fa-user"></i>Profile</a>
+        <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+    </section>
+</nav>
 
 <!--- MAIN CONTENT --->
-        
-    <main>
-        <section id ="content1" class="content">
-            <h1>Sales</h1>
 
-            
-            <div id="salesTab" class="salesTab">
-                <div id="salesHistoryButton">
+<main>
+    <section id="content1" class="content">
+        <h1>Sales</h1>
+
+        <div id="salesTab" class="salesTab">
+
+            <!-- LEFT: search + medicine grid + pagination -->
+            <div class="salesMain">
+                <div class="salesToolbar">
+                    <label class="searchBox" for="medSearch">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input id="medSearch" type="search" placeholder="Search by generic or brand name" autocomplete="off">
+                    </label>
                     <button id="historyBtn" type="button" onclick="salesHistoryShow()">Sales History</button>
                 </div>
 
-                <h2>Available Medicines</h2>
+                <div id="medGrid" class="medGrid" aria-live="polite"></div>
 
-                <div id="avMedTable">
-                    <table>
-                        <tr>
-                            <th>Medicine</th>
-                            <th>Batch No.</th>
-                            <th>Stock</th>
-                            <th>Expiraton</th>
-                            <th>Price</th>
-                            <th></th>
-                            <th></th>
-                        </tr>
-
-                        <tr>
-                            <td>Paracetamol</td>
-                            <td>PCM-001</td>
-                            <td>100</td>
-                            <td>2026-12-10</td>
-                            <td>₱8.00</td>
-                            <td class="addMinusButtons">
-                                <button id="decrementSales">-</button>
-                                1
-                                <button id="incrementSales">+</button>
-                            </td>
-                            <td>
-                                <button id="addSales">Add</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Amoxicillin</td>
-                            <td>AMC-001</td>
-                            <td>100</td>
-                            <td>2026-12-10</td>
-                            <td>₱8.00</td>
-                            <td class="addMinusButtons">
-                                <button id="decrementSales">-</button>
-                                1
-                                <button id="incrementSales">+</button>
-                            </td>
-                            <td>
-                                <button id="addSales">Add</button>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-
-                <!-- Yung Order Summary Card sa may bottom right-->
-
-                <div class="summaryCard">
-                    <h2>
-                        Order Summary
-                        <button id="delOrderBtn" type="button" onclick="delOrder()"><i class="fas fa-trash"></i></button>
-                    </h2>
-                    
-                    <div id="transactionSummary">
-                        <p>Handled by: Juan dela Cruz</p>
-                        <p>Date: 2026-10-31</p>
-                    </div>
-                    
-                    <div id="summaryTable">
-                        <table>
-                            <tr>
-                                <td>Amoxicillin * 2</td>
-                                <td>₱16.00</td>
-                            </tr>
-                            
-                        </table>
-                    </div>
-
-                    <div id="totalAmountTable">
-                        <table>
-                            <tr>
-                                <td>Total Amount</td>
-                                <td>₱16.00</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <button id="receiptBtn">Print Receipt</button>
-                </div>
-
-                <div id="pageButtons">
-                    <button id="prevBtn">Previous</button>
-                    <button id="currBtn">1</button>
-                    <button id="nextBtn">Next</button>
-                </div>
-
-                <div id="delOrder" class="hideContent">
-                    <div>
-                        <h3>Delete Order?</h3>
-                        <div>
-                            <button>Delete</button>
-                            <button id="cancelDelBtn" type="button" onclick="delOrder()">Cancel</button>
-                        </div>
-                    </div>
+                <div class="medPager">
+                    <button id="medPrevBtn" type="button">Previous</button>
+                    <span id="medPageNow">1</span>
+                    <span id="medPageTotal" class="pageTotal">of 1</span>
+                    <button id="medNextBtn" type="button">Next</button>
                 </div>
             </div>
 
-            <div id="logoutConfirm" class="hideContent">
+            <!-- RIGHT: current order -->
+            <aside class="summaryCard">
+                <h2>
+                    Current Order
+                    <button id="delOrderBtn" type="button" onclick="delOrder()" title="Clear order"><i class="fas fa-trash"></i></button>
+                </h2>
+
+                <div id="transactionSummary">
+                    <p>Handled by: <span id="staffName">-</span></p>
+                    <p>Date: <span id="saleDate"></span></p>
+                </div>
+
+                <div id="orderItems" class="orderItems"></div>
+
+                <div class="orderFooter">
+                    <div class="totalRow">
+                        <span>Total Amount</span>
+                        <strong id="orderTotal">₱0.00</strong>
+                    </div>
+                    <label class="paidRow" for="amountPaid">
+                        <span>Amount Paid</span>
+                        <input id="amountPaid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+                    </label>
+                    <div id="changeRow" class="changeRow">
+                        <span id="changeLabel">Change</span>
+                        <strong id="orderChange">₱0.00</strong>
+                    </div>
+                    <p id="orderNotice" class="orderNotice" role="alert"></p>
+                    <button id="receiptBtn" type="button" disabled>Confirm Purchase</button>
+                </div>
+            </aside>
+
+            <div id="delOrder" class="hideContent">
                 <div>
-                    <h3>Logout Confirmation</h3>
-                    <h4>Are you sure you want to logout?</h4>
+                    <h3>Clear Order?</h3>
                     <div>
-                        <button>Logout</button>
-                        <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                        <button id="confirmDelBtn" type="button">Clear</button>
+                        <button id="cancelDelBtn" type="button" onclick="delOrder()">Cancel</button>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <section id ="content2" class="hideContent">
-            <h1>Sales History</h1>
-
-            <div class="totalTransactionsTab">
-                <h2>Total Transactions</h2>
-                <data>12345</data>
-                <p>from selected period</p>
-            </div>
-
-            <div class="totalSalesTab">
-                <h2>Total Sales</h2>
-                <data>₱12345</data>
-                <p>from selected period</p>
-            </div>
-
-            <div class="searchTransactionsTab">
-                <h2>Search Transactions</h2>
-                <h3>Date Filter</h3>
-                <div class="searchTransButtons">
-                    <button class="currentSearchButton">All</button>
-                    <button>Today</button>
-                    <button>Week</button>
-                    <button>Month</button>
-                </div>
-            </div>
-
-            <div class="transactionRecordsTab">
-                <h2>Transaction Records</h2>
-                <div class="transactionTable">
-                    <table>
-                        <tr>
-                            <th>Transaction ID</th>
-                            <th>Date</th>
-                            <th>Items</th>
-                            <th>Total</th>
-                        </tr>
-
-                        <tr>
-                            <td>TRX-001</td>
-                            <td>2026-10-31</td>
-                            <td>2</td>
-                            <td>₱16.00</td>
-                        </tr>
-                    </table>
-                </div>
-                <div id="pageButtons">
-                    <button id="prevBtn">Previous</button>
-                    <button id="currBtn">1</button>
-                    <button id="nextBtn">Next</button>
-                </div>
-
-                <div id="salesTabButton">
-                    <button id="historyBtn" type="button" onclick="salesHistoryShow()">Back</button>
-                </div>
-            </div>
-
-            <div id="logoutConfirm" class="hideContent">
+            <div id="receiptModal" class="hideContent">
                 <div>
-                    <h3>Logout Confirmation</h3>
-                    <h4>Are you sure you want to logout?</h4>
+                    <h3>Purchase Recorded</h3>
+                    <p id="receiptMeta" class="receiptMeta"></p>
+                    <ul id="receiptLines" class="receiptLines"></ul>
+                    <dl class="receiptTotals">
+                        <div><dt>Total</dt><dd id="receiptTotal"></dd></div>
+                        <div><dt>Amount Paid</dt><dd id="receiptPaid"></dd></div>
+                        <div class="receiptChange"><dt>Change</dt><dd id="receiptChange"></dd></div>
+                    </dl>
                     <div>
-                        <button>Logout</button>
-                        <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                        <button id="printReceiptBtn" type="button">Print Receipt</button>
+                        <button id="newSaleBtn" type="button">New Sale</button>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
 
+        <div id="logoutConfirm" class="hideContent">
+            <div>
+                <h3>Logout Confirmation</h3>
+                <h4>Are you sure you want to logout?</h4>
+                <div>
+                    <button>Logout</button>
+                    <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section id="content2" class="hideContent">
+        <h1>Sales History</h1>
+
+        <div class="totalTransactionsTab">
+            <h2>Total Transactions</h2>
+            <data>12345</data>
+            <p>from selected period</p>
+        </div>
+
+        <div class="totalSalesTab">
+            <h2>Total Sales</h2>
+            <data>₱12345</data>
+            <p>from selected period</p>
+        </div>
+
+        <div class="searchTransactionsTab">
+            <h2>Search Transactions</h2>
+            <h3>Date Filter</h3>
+            <div class="searchTransButtons">
+                <button class="currentSearchButton">All</button>
+                <button>Today</button>
+                <button>Week</button>
+                <button>Month</button>
+            </div>
+        </div>
+
+        <div class="transactionRecordsTab">
+            <h2>Transaction Records</h2>
+            <div class="transactionTable">
+                <table>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                    </tr>
+
+                    <tr>
+                        <td>TRX-001</td>
+                        <td>2026-10-31</td>
+                        <td>2</td>
+                        <td>₱16.00</td>
+                    </tr>
+                </table>
+            </div>
+            <div id="pageButtons">
+                <button id="prevBtn">Previous</button>
+                <button id="currBtn">1</button>
+                <button id="nextBtn">Next</button>
+            </div>
+
+            <div id="salesTabButton">
+                <button id="salesBackBtn" type="button" onclick="salesHistoryShow()">Back</button>
+            </div>
+        </div>
+
+        <div id="logoutConfirm" class="hideContent">
+            <div>
+                <h3>Logout Confirmation</h3>
+                <h4>Are you sure you want to logout?</h4>
+                <div>
+                    <button>Logout</button>
+                    <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 </body>
 
