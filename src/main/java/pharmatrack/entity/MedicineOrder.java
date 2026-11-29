@@ -33,7 +33,7 @@ public class MedicineOrder {
     @Column(name = "order_status", nullable = false)
     private OrderStatus orderStatus = OrderStatus.PENDING;
 
-    @OneToMany(mappedBy = "medicineOrder")
+    @OneToMany(mappedBy = "medicineOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MedicineOrderItem> medicineOrderItems = new ArrayList<>();
 
     public MedicineOrder() {}
@@ -92,6 +92,11 @@ public class MedicineOrder {
 
     public void setMedicineOrderItems(List<MedicineOrderItem> medicineOrderItems) {
         this.medicineOrderItems = medicineOrderItems;
+    }
+
+    public void addItem(MedicineOrderItem item) {
+        item.setMedicineOrder(this);
+        medicineOrderItems.add(item);
     }
 }
 

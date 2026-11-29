@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,126 +12,197 @@
 </head>
 <body>
 
-    <aside id="mainFrame1">
-        <div class="logo"></div>
-    </aside>
+<!-- ADD ORDER DIALOG -->
+<dialog id="addOrderDialog">
+    <div class="dialogHeader">
+        <div>
+            <h2>Add Order</h2>
+            <p>Enter the supplier and the items being ordered</p>
+        </div>
+        <button type="button" id="closeAddOrderDialog" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <form id="addOrderForm">
+        <div class="orderField">
+            <label for="orderSupplier">Supplier</label>
+            <input type="text" id="orderSupplier" maxlength="100" required>
+        </div>
 
-    <nav>
-        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+        <div class="orderItemsHeader">
+            <h3>Order Items</h3>
+            <button type="button" id="addItemRowBtn"><i class="fas fa-plus"></i> Add Item</button>
+        </div>
+        <div class="orderItemsLabels">
+            <span>Item Details</span>
+            <span>Quantity</span>
+            <span>Total Price</span>
+            <span></span>
+        </div>
+        <div id="orderItemRows" class="orderItemRows"></div>
 
-        <section id="navcontainer">
-            <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
-            <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
-            <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
-            <a href="/admin/orders" class="currentTab"><i class="fas fa-truck"></i>Orders</a>
-            <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
-            <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
-            <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
-            <button class="logoutbtn"><i class="fas fa-right-from-bracket"></i>Log Out</button>
-        </section>
+        <div class="orderTotalRow">
+            <span>Total Amount</span>
+            <strong id="orderTotal">₱0.00</strong>
+        </div>
 
-    </nav>
+        <div id="addOrderError" class="errorMessage" hidden></div>
 
-    <main>
-        <section class="content">
-            <h1>Orders</h1>
+        <div class="dialogActions">
+            <button type="button" id="cancelAddOrder">Cancel</button>
+            <button type="submit" id="saveOrderBtn">Save Order</button>
+        </div>
+    </form>
+</dialog>
 
+<template id="orderItemTemplate">
+    <div class="orderItemRow">
+        <input type="text" class="itemDetails" placeholder="e.g. Paracetamol 500mg tablets" required>
+        <input type="number" class="itemQuantity" min="1" step="1" placeholder="Qty" required>
+        <input type="number" class="itemPrice" min="0" step="0.01" placeholder="0.00" required>
+        <button type="button" class="removeItemBtn" aria-label="Remove item">
+            <i class="fas fa-trash-alt"></i>
+        </button>
+    </div>
+</template>
 
+<!-- ORDER ITEMS DIALOG -->
+<dialog id="orderItemsDialog">
+    <div class="dialogHeader">
+        <div>
+            <h2 id="itemsDialogTitle">ORD-001</h2>
+            <p id="itemsDialogDetails"></p>
+        </div>
+        <button type="button" id="closeItemsDialog" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="dialogContent">
+        <div class="orderItemsTableWrapper">
+            <table class="orderItemsTable">
+                <thead>
+                <tr>
+                    <th>Item Details</th>
+                    <th class="numeric">Quantity</th>
+                    <th class="numeric">Total Price</th>
+                </tr>
+                </thead>
+                <tbody id="orderItemsTableBody"></tbody>
+            </table>
+        </div>
+        <div class="orderTotalRow">
+            <span>Total Amount</span>
+            <strong id="itemsDialogTotal"></strong>
+        </div>
+    </div>
+</dialog>
 
-            <div class="orders" id="ordersManagement">
-                <div id="medTable">
-                    <h2>Purchase Order</h2>
-                    <button id="addOrder"><i class="fas fa-plus"></i>Add Order</button>
-                    <table>
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Medicine</th>
-                            <th>Supplier</th>
-                            <th>Quantity</th>
-                            <th>Amount</th>
-                            <th>Order Date</th>
-                            <th>Status</th>
-                            <th></th>
-                        </tr>
+<!-- UPDATE STATUS DIALOG -->
+<dialog id="statusDialog">
+    <div class="dialogHeader">
+        <div>
+            <h2>Update Status</h2>
+            <p id="statusDialogOrder"></p>
+        </div>
+        <button type="button" id="closeStatusDialog" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <form id="statusForm">
+        <div class="orderField">
+            <label for="orderStatusSelect">Status</label>
+            <select id="orderStatusSelect">
+                <option value="PENDING">Pending</option>
+                <option value="RECEIVED">Received</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+        </div>
+        <p class="statusHint">Marking an order as Received records today as the date received. Received and cancelled orders can't be changed again.</p>
+        <div class="dialogActions">
+            <button type="button" id="cancelStatus">Cancel</button>
+            <button type="submit">Update Status</button>
+        </div>
+    </form>
+</dialog>
 
-                        <tr>
-                            <td>ORD-001</td>
-                            <td>Paracetamol</td>
-                            <td>Abc Inc</td>
-                            <td>2</td>
-                            <td>123.00</td>
-                            <td>2026-10-10</td>
-                            <td>Pending</td>
-                            <td><i class="fas fa-edit"></i></td>
-                        </tr>
+<aside id="mainFrame1">
+    <div class="logo"></div>
+</aside>
 
-                        <tr>
-                            <td>ORD-001</td>
-                            <td>Paracetamol</td>
-                            <td>Abc Inc</td>
-                            <td>2</td>
-                            <td>123.00</td>
-                            <td>2026-10-10</td>
-                            <td>Pending</td>
-                            <td><i class="fas fa-edit"></i></td>
-                        </tr>
+<nav>
+    <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
 
-                        <tr>
-                            <td>ORD-001</td>
-                            <td>Paracetamol</td>
-                            <td>Abc Inc</td>
-                            <td>2</td>
-                            <td>123.00</td>
-                            <td>2026-10-10</td>
-                            <td>Pending</td>
-                            <td><i class="fas fa-edit"></i></td>
-                        </tr>
+    <section id="navcontainer">
+        <a href="/admin/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
+        <a href="/admin/medicines"><i class="fas fa-capsules"></i>Medicines</a>
+        <a href="/admin/inventory"><i class="fas fa-box-open"></i>Inventory</a>
+        <a href="/admin/orders" class="currentTab"><i class="fas fa-truck"></i>Orders</a>
+        <a href="/admin/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
+        <a href="/admin/reports"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="/admin/users"><i class="fas fa-user"></i>Users</a>
+        <button class="logoutbtn"><i class="fas fa-right-from-bracket"></i>Log Out</button>
+    </section>
+</nav>
 
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+<main>
+    <section class="content">
+        <h1>Orders</h1>
 
-
-                        </tr>
-
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                        </tr>
-                    </table>
-                </div>
+        <div class="orders" id="ordersManagement">
+            <div id="medTable">
+                <h2>Purchase Order</h2>
+                <button type="button" id="addOrder"><i class="fas fa-plus"></i>Add Order</button>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Supplier</th>
+                        <th>Total Amount</th>
+                        <th>Date Ordered</th>
+                        <th>Date Received</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                    <tr th:if="${#lists.isEmpty(orders)}">
+                        <td colspan="7">No orders yet. Click "Add Order" to create one.</td>
+                    </tr>
+                    <tr class="orderRow"
+                        th:each="order : ${orders}"
+                        th:data-id="${order.orderId}"
+                        th:data-supplier="${order.supplier}"
+                        th:data-status="${order.orderStatus.name()}">
+                        <td th:text="${'ORD-' + #numbers.formatInteger(order.orderId, 3, 'NONE')}"></td>
+                        <td th:text="${order.supplier}"></td>
+                        <td th:text="${'₱' + #numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td th:text="${#temporals.format(order.dateOrdered, 'MMM, d, yyyy', T(java.util.Locale).ENGLISH)}"></td>
+                        <td th:text="${order.dateReceived != null ? #temporals.format(order.dateReceived, 'MMM, d, yyyy', T(java.util.Locale).ENGLISH) : '—'}"></td>
+                        <td>
+                            <span class="statusBadge"
+                                  th:classappend="${'status' + #strings.capitalize(order.orderStatus.name().toLowerCase())}"
+                                  th:text="${#strings.capitalize(order.orderStatus.name().toLowerCase())}"></span>
+                        </td>
+                        <td class="actionsCell">
+                            <button type="button" class="editStatusBtn" aria-label="Update status"
+                                    th:if="${order.orderStatus.name() == 'PENDING'}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
+        </div>
 
-            <div id="pageButtons">
-                <button id="prevBtn">Previous</button>
-                <button id="currBtn">1</button>
-                <button id="nextBtn">Next</button>
-            </div>
-        </section>
-    </main>
+        <div id="pageButtons">
+            <button type="button" id="prevBtn">Previous</button>
+            <div id="pageNumbers"></div>
+            <button type="button" id="nextBtn">Next</button>
+        </div>
+    </section>
+</main>
 
+<script th:src="@{/admin/orders/orders.js}"></script>
 </body>
 </html>

@@ -76,3 +76,356 @@ h2 {
         height: 45%;
     }
 }
+
+/* ========================================
+   TABLE: rows, status badges, actions
+   ======================================== */
+#ordersManagement .orderRow {
+    cursor: pointer;
+}
+
+#ordersManagement .orderRow:hover td {
+    background: #cfcfcf;
+}
+
+.statusBadge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.statusPending   { background: #f6e7a6; color: #6b5200; }
+.statusReceived  { background: #bfe3c6; color: #1e5c2d; }
+.statusCancelled { background: #f0b9b9; color: #7a1414; }
+
+#ordersManagement td.actionsCell {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.editStatusBtn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #616161;
+    cursor: pointer;
+}
+
+.editStatusBtn:hover {
+    background: #ffffff;
+    color: #a61d1d;
+}
+
+/* ========================================
+   PAGER
+   ======================================== */
+.content > #pageButtons {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    width: fit-content;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.content #pageButtons button {
+    height: 28px;
+    margin: 0;
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+.content #pageButtons #prevBtn,
+.content #pageButtons #nextBtn {
+    width: 90px;
+}
+
+.content #pageButtons button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+#pageNumbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.content #pageNumbers button {
+    min-width: 28px;
+    background: #d9d9d9;
+    border: 1px solid #ababab;
+    color: #252525;
+    cursor: pointer;
+}
+
+.content #pageNumbers button.active {
+    background: #a61d1d;
+    border-color: #000000;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.pageEllipsis {
+    color: #616161;
+}
+
+/* ========================================
+   DIALOGS
+   ======================================== */
+dialog {
+    width: min(640px, 92vw);
+    max-height: 90vh;
+    padding: 0;
+    border: 1px solid #ababab;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #252525;
+    overflow-y: auto;
+    box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+#orderItemsDialog { width: min(720px, 92vw); }
+#statusDialog     { width: min(420px, 92vw); }
+
+.dialogHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 24px;
+    background: #efefef;
+    border-bottom: 1px solid #ababab;
+}
+
+.dialogHeader h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.dialogHeader p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #616161;
+}
+
+.dialogHeader button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #616161;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.dialogHeader button:hover {
+    background: #d9d9d9;
+    color: #000000;
+}
+
+#addOrderForm,
+#statusForm,
+.dialogContent {
+    padding: 20px 24px;
+}
+
+.orderField label,
+.orderItemsLabels span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #616161;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #ababab;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+dialog input:focus,
+dialog select:focus {
+    outline: none;
+    border-color: #a61d1d;
+    box-shadow: 0 0 0 2px rgba(166, 29, 29, 0.15);
+}
+
+/* add order: item rows */
+.orderItemsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 8px;
+}
+
+.orderItemsHeader h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#addItemRowBtn {
+    height: 28px;
+    padding: 0 14px;
+    border: 1px solid #a61d1d;
+    border-radius: 28px;
+    background: #a61d1d;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.orderItemsLabels,
+.orderItemRow {
+    display: grid;
+    grid-template-columns: 1fr 90px 120px 36px;
+    gap: 8px;
+    align-items: center;
+}
+
+.orderItemsLabels span {
+    margin: 0;
+}
+
+.orderItemRows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 35vh;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.removeItemBtn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #616161;
+    cursor: pointer;
+}
+
+.removeItemBtn:hover:not(:disabled) {
+    background: #fee2e2;
+    color: #a61d1d;
+}
+
+.removeItemBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.orderTotalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #d9d9d9;
+    font-size: 16px;
+}
+
+.orderTotalRow strong {
+    color: #a61d1d;
+}
+
+.errorMessage {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fdecec;
+    color: #7a1414;
+    font-size: 13px;
+}
+
+.statusHint {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #616161;
+}
+
+.dialogActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.dialogActions button {
+    height: 36px;
+    padding: 0 20px;
+    border: 1px solid #ababab;
+    border-radius: 28px;
+    background: #d9d9d9;
+    color: #252525;
+    cursor: pointer;
+}
+
+.dialogActions button[type="submit"] {
+    border-color: #a61d1d;
+    background: #a61d1d;
+    color: #ffffff;
+}
+
+.dialogActions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* order items table inside the view dialog */
+.orderItemsTableWrapper {
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.orderItemsTable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    text-align: left;
+}
+
+.orderItemsTable th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0 10px;
+    background: #ffffff;
+    color: #616161;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.orderItemsTable td {
+    padding: 10px;
+    background: #d9d9d9;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.orderItemsTable td:first-child { border-radius: 11px 0 0 11px; }
+.orderItemsTable td:last-child  { border-radius: 0 11px 11px 0; }
+
+.orderItemsTable .numeric {
+    text-align: right;
+}
