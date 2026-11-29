@@ -101,6 +101,31 @@ async function getResponseData(response) {
     return result;
 }
 
+// Today as yyyy-mm-dd, the same format as the batch dates
+function getTodayString() {
+    const today = new Date();
+    return [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+}
+
+// Shows "stock / minimum" with a coloured status (same rules as medicines.html)
+function setStock(row, stock) {
+    const minimum = Number(row.dataset.minStock);
+    const [status, label] = stock === 0 ? ["out", "Out of stock"]
+        : stock <= minimum ? ["low", "Low stock"]
+        : ["ok", "In stock"];
+
+    row.dataset.stock = stock;
+    row.querySelector(".stockCount").textContent = `${stock} / ${minimum}`;
+
+    const badge = row.querySelector(".stockBadge");
+    badge.className = `stockBadge ${status}`;
+    badge.textContent = label;
+}
+
 // Draws only the batches for the current page
 function renderBatchRows(start, end) {
     batchTableBody.innerHTML = "";
@@ -124,6 +149,14 @@ function renderBatchRows(start, end) {
             cell.textContent = value;
             row.appendChild(cell);
         });
+
+        // Expired batches aren't counted in the stock, so mark them
+        if (batch.expiryDate < getTodayString()) {
+            const badge = document.createElement("span");
+            badge.className = "expiredBadge";
+            badge.textContent = "Expired";
+            row.cells[4].append(" ", badge);
+        }
 
         const actionsCell = document.createElement("td");
         const editButton = document.createElement("button");
@@ -165,18 +198,13 @@ async function loadBatches() {
         currentBatches = await getResponseData(response);
         batchPaginator.render();
 
-        const today = new Date();
-        const todayString = [
-            today.getFullYear(),
-            String(today.getMonth() + 1).padStart(2, "0"),
-            String(today.getDate()).padStart(2, "0")
-        ].join("-");
+        const todayString = getTodayString();
 
         const totalStock = currentBatches
             .filter(batch => batch.quantityRemaining > 0 && batch.expiryDate >= todayString)
             .reduce((total, batch) => total + batch.quantityRemaining, 0);
 
-        selectedMedicineRow.cells[5].textContent = `${totalStock} / ${selectedMedicineRow.dataset.minStock}`;
+        setStock(selectedMedicineRow, totalStock);
     } catch (error) {
         console.error("Error loading batches:", error);
         currentBatches = [];
@@ -405,9 +433,12 @@ const medicinePaginator = createPaginator({
     rowsPerPage: 9,
     getTotal: () => medicineTableBody.querySelectorAll(".medicineRow").length,
     showPage: (start, end) => {
-        medicineTableBody.querySelectorAll(".medicineRow").forEach((row, index) => {
+        const rows = medicineTableBody.querySelectorAll(".medicineRow");
+        rows.forEach((row, index) => {
             row.style.display = index >= start && index < end ? "" : "none";
         });
+        document.getElementById("medicineCount").textContent = rows.length;
+        document.getElementById("emptyRow").hidden = rows.length > 0;
     },
     prevBtn: document.getElementById("prevBtn"),
     nextBtn: document.getElementById("nextBtn"),
@@ -461,14 +492,12 @@ function updateMedicineRow(row, medicine) {
     row.dataset.price = medicine.sellingPrice;
     row.dataset.minStock = medicine.minStockLevel;
 
-    const currentStock = row.cells[5].textContent.split("/")[0].trim();
-
     row.cells[0].textContent = medicine.genericMedicineName;
     row.cells[1].textContent = medicine.medicineBrand;
     row.cells[2].textContent = medicine.strength;
-    row.cells[3].textContent = medicine.category;
+    row.cells[3].querySelector(".categoryBadge").textContent = medicine.category;
     row.cells[4].textContent = "\u20B1" + Number(medicine.sellingPrice).toFixed(2);
-    row.cells[5].textContent = `${currentStock} / ${medicine.minStockLevel}`;
+    setStock(row, Number(row.dataset.stock));
 }
 
 // Edit and delete buttons (event delegation on the table body)

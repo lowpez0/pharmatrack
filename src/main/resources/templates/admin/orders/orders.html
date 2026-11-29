@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PharmaTrack Orders</title>
-    <link rel="stylesheet" href="/admin/orders/orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" />
     <link rel="stylesheet" href="/shared/base.css">
     <link rel="stylesheet" href="/shared/layout.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" />
+    <link rel="stylesheet" href="/admin/orders/orders.css">
     <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
 </head>
 <body>
@@ -136,9 +136,14 @@
         <h1>Orders</h1>
 
         <div class="orders" id="ordersManagement">
+            <div class="tableHeader">
+                <div>
+                    <h2>Purchase Orders</h2>
+                    <p th:text="|Total orders: ${#lists.size(orders)}. Click a row to view its items.|"></p>
+                </div>
+                <button type="button" id="addOrder"><i class="fas fa-plus"></i> Add Order</button>
+            </div>
             <div id="medTable">
-                <h2>Purchase Order</h2>
-                <button type="button" id="addOrder"><i class="fas fa-plus"></i>Add Order</button>
                 <table>
                     <thead>
                     <tr>
@@ -152,7 +157,7 @@
                     </tr>
                     </thead>
                     <tbody id="ordersTableBody">
-                    <tr th:if="${#lists.isEmpty(orders)}">
+                    <tr class="emptyRow" th:if="${#lists.isEmpty(orders)}">
                         <td colspan="7">No orders yet. Click "Add Order" to create one.</td>
                     </tr>
                     <tr class="orderRow"
@@ -163,8 +168,8 @@
                         <td th:text="${'ORD-' + #numbers.formatInteger(order.orderId, 3, 'NONE')}"></td>
                         <td th:text="${order.supplier}"></td>
                         <td th:text="${'₱' + #numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}"></td>
-                        <td th:text="${#temporals.format(order.dateOrdered, 'MMM, d, yyyy', T(java.util.Locale).ENGLISH)}"></td>
-                        <td th:text="${order.dateReceived != null ? #temporals.format(order.dateReceived, 'MMM, d, yyyy', T(java.util.Locale).ENGLISH) : '—'}"></td>
+                        <td th:text="${#temporals.format(order.dateOrdered, 'MMM d, yyyy', T(java.util.Locale).ENGLISH)}"></td>
+                        <td th:text="${order.dateReceived != null ? #temporals.format(order.dateReceived, 'MMM d, yyyy', T(java.util.Locale).ENGLISH) : '—'}"></td>
                         <td>
                             <span class="statusBadge"
                                   th:classappend="${'status' + #strings.capitalize(order.orderStatus.name().toLowerCase())}"
@@ -183,9 +188,9 @@
         </div>
 
         <div id="pageButtons">
-            <button type="button" id="prevBtn">Previous</button>
+            <button type="button" id="prevBtn"><i class="fas fa-chevron-left"></i> Previous</button>
             <div id="pageNumbers"></div>
-            <button type="button" id="nextBtn">Next</button>
+            <button type="button" id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
         </div>
     </section>
 </main>

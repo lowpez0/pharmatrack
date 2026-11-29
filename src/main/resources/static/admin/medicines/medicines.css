@@ -1,226 +1,109 @@
+/* ---------- Shared values ---------- */
+.content,
+dialog {
+    --accent: var(--reed, #A61D1D);
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+}
+
+/* ---------- Page layout ---------- */
 .content {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
 }
 
-#addMed {
-    width: 170px;
-    height: 26px;
-    margin-top: -30px;
-    margin-left: auto;
-    border-radius: 28px;
-    border-width: 1px;
-    background: var(--reed, #A61D1D);
-    color: #ffffff;
-    opacity: 1;
-}
-
-#addMed i {
-    margin-right: 45px;
-}
-
-.medicines {
+.content > .pageHeader {
     width: 100%;
-    height: 87.5%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.pageHeader h1 {
+    margin: 0;
+}
+
+/* ---------- Table card ---------- */
+.content > .medicines {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.tableHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    align-content: space-between;
-    overflow: auto;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tableHeader h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.tableHeader p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
 }
 
 #medTable {
+    flex: 1;
     width: 100%;
-    max-height: 90%;
+    min-height: 0;
     overflow: auto;
 }
 
-#batchManagement tr th,
-#batchManagement tr td {
-    text-align: center;
-}
-
-.actionButtons {
-    white-space: nowrap;
-    text-align: center;
-}
-
-.actionButtons button {
-    padding: 8px 12px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.addStockBtn {
-    background: #a61d1d;
-    color: white;
-    margin-right: 5px;
-}
-
-.addStockBtn:hover {
-    background: #7f1515;
-}
-
-.batchSection td {
-    background: #f4f4f4 !important;
-    padding: 20px !important;
-    border-radius: 0 0 12px 12px !important;
-}
-
-.batchContainer {
+#medicineTable {
     width: 100%;
-}
-
-.batchContainer h3 {
-    margin: 0 0 15px;
-    font-size: 17px;
-}
-
-.batchContainer h4 {
-    margin: 20px 0 12px;
-    font-size: 15px;
-}
-
-.batchTable {
-    width: 100%;
-    border-collapse: collapse;
-    border-spacing: 0;
-}
-
-.batchTable th,
-.batchTable td {
-    text-align: center;
-    padding: 10px;
-    font-size: 12px;
-}
-
-.batchTable th {
-    color: #616161;
-    background: #e2e2e2;
-}
-
-.batchTable td {
-    background: white;
-    border-bottom: 1px solid #ddd;
-}
-
-.batchInputs {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(120px, 1fr));
-    gap: 12px;
-}
-
-.batchInputs div {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.batchInputs label {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.batchInputs input {
-    width: 100%;
-    min-width: 0;
-    height: 38px;
-    padding: 8px;
-    border: 1px solid #ababab;
-    border-radius: 6px;
-    font-size: 12px;
-}
-
-.saveBatchBtn {
-    margin-top: 15px;
-    padding: 9px 20px;
-    background: #a61d1d;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.saveBatchBtn:hover {
-    background: #7f1515;
-}
-
-@media (max-width: 1100px) {
-    .batchInputs {
-        grid-template-columns: repeat(2, minmax(120px, 1fr));
-    }
-}
-
-#batchDialog {
-    width: 85%;
-    max-width: 1100px;
-    border: none;
-    border-radius: 15px;
-    padding: 25px;
-}
-
-#batchDialog::backdrop {
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(2px);
-}
-
-.dialogHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 15px;
-}
-
-.dialogHeader h2 {
     margin: 0;
-}
-
-.dialogHeader p {
-    color: #777;
-    margin: 5px 0 0;
-}
-
-.dialogHeader button {
-    border: none;
-    background: none;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.dialogContent {
-    margin-top: 20px;
-}
-
-.batchHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.batchHeader h3 {
-    margin: 0;
-}
-
-#addBatchBtn {
-    background: #a61d1d;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 10px 15px;
-    cursor: pointer;
-}
-
-.batchTable {
-    width: 100%;
     border-collapse: collapse;
 }
 
-.batchTable th,
-.batchTable td {
-    padding: 12px;
+#medicineTable th,
+#medicineTable td {
+    padding: 9px 14px;
     text-align: center;
-    border-bottom: 1px solid #ddd;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+}
+
+#medicineTable th:first-child,
+#medicineTable td:first-child {
+    padding-left: 22px;
+    text-align: left;
+}
+
+#medicineTable th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f9fafb;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 .medicineRow {
@@ -231,232 +114,140 @@
     transition: background-color 0.15s ease;
 }
 
-.medicineRow:hover td {
-    background-color: #f0dada !important;
-}
-
-.medicineRow:active td {
-    background-color: #e5c2c2 !important;
-}
-
-#addBatchDialog {
-    width: 90%;
-    max-width: 650px;
-    border: none;
-    border-radius: 15px;
-    padding: 25px;
-}
-
-#addBatchDialog::backdrop {
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(2px);
-}
-
-.addBatchInputs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.addBatchInputs div {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.addBatchInputs label {
-    font-size: 13px;
+.medicineRow td:first-child {
     font-weight: 600;
 }
 
-.addBatchInputs input {
-    height: 40px;
-    padding: 8px 10px;
-    border: 1px solid #ababab;
-    border-radius: 7px;
-    font-size: 13px;
+/* White rows. "!important" overrides any grey set by the shared stylesheets */
+#medicineTable tbody tr,
+#medicineTable tbody td,
+.batchTable tbody tr,
+.batchTable tbody td {
+    background: #ffffff !important;
 }
 
-.addBatchInputs input:focus {
-    outline: 1px solid #a61d1d;
-    border-color: #a61d1d;
+#medicineTable tbody .medicineRow:hover td {
+    background: #f3f4f6 !important;
 }
 
-.addBatchActions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 25px;
+#medicineTable tbody .medicineRow:active td {
+    background: #e5e7eb !important;
 }
 
-.addBatchActions button {
-    padding: 10px 20px;
-    border-radius: 7px;
-    cursor: pointer;
+#emptyRow td {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--muted);
 }
 
-#cancelAddBatch {
-    background: #e0e0e0;
-    border: 1px solid #ababab;
+/* ---------- Badges ---------- */
+.categoryBadge,
+.stockBadge,
+.expiredBadge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-#saveBatchBtn {
-    background: #a61d1d;
-    color: white;
-    border: none;
+.categoryBadge {
+    background: #eef2ff;
+    color: #3730a3;
 }
 
-@media (max-width: 600px) {
-    .addBatchInputs {
-        grid-template-columns: 1fr;
-    }
-}
-
-#addMedicineDialog {
-    width: 90%;
-    max-width: 700px;
-    border: none;
-    border-radius: 15px;
-    padding: 25px;
-}
-
-#addMedicineDialog::backdrop {
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(2px);
-}
-
-.addMedicineHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.addMedicineHeader h2 {
-    margin: 0;
-}
-
-#closeMedicineDialog {
-    border: none;
-    background: none;
-    font-size: 26px;
-    cursor: pointer;
-}
-
-.medicineInputs {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.medicineInputs div {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.medicineInputs label {
-    font-size: 13px;
+.stockCount {
+    margin-right: 8px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
-.medicineInputs input {
-    height: 40px;
-    padding: 8px 10px;
-    border: 1px solid #ababab;
-    border-radius: 7px;
-    font-size: 13px;
+.stockBadge.ok {
+    background: #dcfce7;
+    color: #166534;
 }
 
-.medicineInputs input:focus {
-    outline: 1px solid #a61d1d;
-    border-color: #a61d1d;
+.stockBadge.low {
+    background: #fef3c7;
+    color: #92400e;
 }
 
-.addMedicineActions {
+.stockBadge.out,
+.expiredBadge {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ---------- Row actions ---------- */
+.rowActions {
     display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 25px;
+    justify-content: center;
+    gap: 6px;
 }
 
-.addMedicineActions button {
-    padding: 10px 20px;
-    border-radius: 7px;
+#medicineTable .rowActions button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #64748b;
     cursor: pointer;
 }
 
-#cancelMedicineBtn {
-    background: #e0e0e0;
-    border: 1px solid #ababab;
+#medicineTable .rowActions .editMedicineBtn:hover {
+    background: #e0f2fe;
+    color: #0369a1;
 }
 
-#saveMedicineBtn {
-    background: #a61d1d;
-    color: white;
-    border: none;
+#medicineTable .rowActions .deleteMedicineBtn:hover {
+    background: #fee2e2;
+    color: #b91c1c;
 }
 
-@media (max-width: 600px) {
-    .medicineInputs {
-        grid-template-columns: 1fr;
-    }
-}
-
-.pageHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 20px;
-}
-
-.pageHeader h1 {
-    margin: 0;
-    font-size: 25px;
-    font-weight: 600;
-}
-
-.addMedicineBtn {
-    display: flex;
+/* ---------- Primary buttons ---------- */
+.addMedicineBtn,
+#addBatchBtn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 11px 18px;
-    background: #a61d1d;
-    color: white;
+    min-height: 40px;
+    padding: 0 20px;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
+    border-radius: 999px;
+    font: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
 
-.addMedicineBtn:hover {
-    background: #831515;
+.addMedicineBtn:hover,
+#addBatchBtn:hover {
+    filter: brightness(88%);
 }
 
-.addMedicineBtn:active {
-    transform: scale(0.97);
+.content button:focus-visible,
+dialog button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-#medTable {
-    width: 100%;
-    overflow-x: auto;
-}
-
-#medicineTable {
-    width: 100%;
-}
-
-#pageButtons {
-    width: 100%;
+/* ---------- Pagination ---------- */
+.content > #pageButtons {
+    position: static;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    margin-top: 15px;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    margin: 0;
     padding: 0;
     background: none;
     border: none;
@@ -464,180 +255,385 @@
 
 #pageNumbers {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
+    width: auto;
 }
 
 #pageButtons button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     min-width: 36px;
+    width: auto;
     height: 36px;
-    padding: 0 10px;
-    border: 1px solid #d0d0d0;
-    border-radius: 6px;
-    background: white;
-    color: #444;
+    padding: 0 14px;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
     font-size: 13px;
     cursor: pointer;
 }
 
 #pageButtons button:hover:not(:disabled) {
-    background: #f2e4e4;
-    border-color: #a61d1d;
+    background: #f3f4f6;
+    border-color: #d1d5db;
 }
 
-#pageButtons button.active {
-    background: #a61d1d;
-    border-color: #a61d1d;
-    color: white;
+#pageButtons button.active,
+#pageButtons button.active:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
     font-weight: 600;
 }
 
 #pageButtons button:disabled {
-    opacity: 0.4;
+    opacity: 0.45;
     cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
-    .pageHeader {
-        gap: 10px;
-    }
-
-    .addMedicineBtn {
-        padding: 9px 12px;
-        font-size: 12px;
-    }
-
-    #pageButtons {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-}
-
-#medicineTable th:last-child,
-#medicineTable td.actionsCell {
-    width: 1%;
-    white-space: nowrap;
-    text-align: right;
-}
-
-.rowActions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-}
-
-.rowActions button {
-    width: 32px;
-    height: 32px;
+/* ---------- Dialogs ---------- */
+/* No "display" on dialog, or closed dialogs would show */
+dialog {
+    box-sizing: border-box;
+    width: min(650px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    background: #ffffff;
+    color: var(--text);
     border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: #64748b;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
-.editMedicineBtn:hover {
-    background: #e0f2fe;
+#batchDialog {
+    width: min(1100px, calc(100vw - 32px));
+}
+
+#addMedicineDialog,
+#editMedicineDialog {
+    width: min(700px, calc(100vw - 32px));
+}
+
+dialog::backdrop {
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(2px);
+}
+
+dialog form {
+    margin: 0;
+}
+
+.dialogHeader,
+.addMedicineHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+dialog .dialogHeader h2,
+dialog .addMedicineHeader h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.dialogHeader p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.dialogHeader > button,
+.addMedicineHeader > button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+    border: none;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.dialogHeader > button:hover,
+.addMedicineHeader > button:hover {
+    background: #f3f4f6;
+    color: var(--text);
+}
+
+/* ---------- Batch list ---------- */
+.dialogContent {
+    padding: 20px 24px 24px;
+}
+
+.batchHeader {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.batchHeader h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.batchTableWrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.batchTable {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.batchTable th,
+.batchTable td {
+    padding: 11px 12px;
+    text-align: center;
+    white-space: nowrap;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+.batchTable th {
+    background: #f9fafb;
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.batchTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.batchTable td[colspan] {
+    padding: 32px 12px;
+    color: var(--muted);
+}
+
+.editBatchBtn,
+.deleteBatchBtn {
+    padding: 5px 14px;
+    background: #ffffff;
+    border: 1px solid;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editBatchBtn {
     color: #0369a1;
 }
 
-.deleteMedicineBtn:hover {
-    background: #fee2e2;
+.editBatchBtn:hover {
+    background: #e0f2fe;
+}
+
+.deleteBatchBtn {
+    margin-left: 6px;
     color: #b91c1c;
 }
 
-#medicineTable {
-    border-spacing: 0 6px;
-}
-
-#medicineTable tr {
-    height: 34px;
-}
-
-#medicineTable td {
-    padding: 4px 10px;
-}
-
-#medicineTable .rowActions button {
-    width: 26px;
-    height: 26px;
-}
-
-.content > .pageHeader,
-.content > .medicines {
-    padding-top: 10px;
-    padding-bottom: 10px;
-}
-
-.content > #pageButtons {
-    padding: 10px 0 0;
-    position: absolute;
-    left: 0;
-    bottom: 12px;
-}
-
-.content > .medicines {
-    max-height: calc(95vh - 200px);
-    overflow-y: auto;
-}
-
-.content > .pageHeader {
-    margin: 0;
-}
-
-.pageHeader h1 {
-    margin: 0;
+.deleteBatchBtn:hover {
+    background: #fee2e2;
 }
 
 #batchDialog #batchPagination {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
     gap: 6px;
     width: 100%;
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 #batchDialog #batchPageNumbers {
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 6px;
     width: auto;
 }
 
 #batchDialog #batchPagination button {
+    min-width: 32px;
     width: auto;
     height: 32px;
-    min-width: 32px;
-    padding: 0 10px;
-    border: 1px solid #ababab;
-    border-radius: 6px;
-    background: #d9d9d9;
-    color: #252525;
+    padding: 0 12px;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
     cursor: pointer;
 }
 
 #batchDialog #batchPagination button:hover:not(:disabled) {
-    filter: brightness(95%);
+    border-color: var(--accent);
 }
 
 #batchDialog #batchPagination button:disabled {
+    opacity: 0.45;
     cursor: not-allowed;
-    opacity: 0.5;
 }
 
 #batchDialog #batchPagination button.active {
-    background: #a61d1d;
-    border-color: #000000;
+    background: var(--accent);
+    border-color: var(--accent);
     color: #ffffff;
     font-weight: 600;
 }
 
-#batchDialog .pageEllipsis {
+.pageEllipsis {
     margin: 0 4px;
-    color: #616161;
+    color: var(--muted);
+}
+
+/* ---------- Forms ---------- */
+.addBatchInputs,
+.medicineInputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 20px 24px;
+}
+
+.addBatchInputs div,
+.medicineInputs div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    text-align: left;
+}
+
+/* With an odd number of fields, the last one fills the row */
+.addBatchInputs div:last-child:nth-child(odd),
+.medicineInputs div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.addBatchInputs label,
+.medicineInputs label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.addBatchInputs input,
+.medicineInputs input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.addBatchInputs input:focus,
+.medicineInputs input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(166, 29, 29, 0.15);
+}
+
+.errorMessage {
+    margin: 20px 24px 0;
+    padding: 10px 14px;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.addBatchActions,
+.addMedicineActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 24px;
+    background: #f9fafb;
+    border-top: 1px solid var(--border);
+}
+
+.addBatchActions button,
+.addMedicineActions button {
+    min-height: 40px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.addBatchActions button[type="button"],
+.addMedicineActions button[type="button"] {
+    background: #ffffff;
+    color: var(--text);
+    border-color: #d1d5db;
+}
+
+.addBatchActions button[type="button"]:hover,
+.addMedicineActions button[type="button"]:hover {
+    background: #f3f4f6;
+}
+
+.addBatchActions button[type="submit"],
+.addMedicineActions button[type="submit"] {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.addBatchActions button[type="submit"]:hover:enabled,
+.addMedicineActions button[type="submit"]:hover:enabled {
+    filter: brightness(88%);
+}
+
+.addBatchActions button:disabled,
+.addMedicineActions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+    .addBatchInputs,
+    .medicineInputs {
+        grid-template-columns: 1fr;
+    }
+
+    .tableHeader {
+        padding: 14px 16px;
+    }
 }

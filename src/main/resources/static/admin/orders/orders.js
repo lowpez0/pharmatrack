@@ -19,6 +19,14 @@ function formatPeso(amount) {
     });
 }
 
+// "2026-11-30" -> "Nov 30, 2026", the same format the table uses
+function formatDate(value) {
+    const [year, month, day] = value.slice(0, 10).split("-").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+        month: "short", day: "numeric", year: "numeric"
+    });
+}
+
 function closeOnBackdrop(dialog) {
     dialog.addEventListener("click", event => {
         if (event.target === dialog) dialog.close();
@@ -135,7 +143,7 @@ async function openOrderItems(row) {
     document.getElementById("itemsDialogDetails").textContent =
         `${row.dataset.supplier} | ${STATUS_LABELS[row.dataset.status]}`;
     document.getElementById("itemsDialogTotal").textContent = row.cells[2].textContent;
-    orderItemsTableBody.innerHTML = `<tr><td colspan="4">Loading items...</td></tr>`;
+    orderItemsTableBody.innerHTML = `<tr><td colspan="3">Loading items...</td></tr>`;
     orderItemsDialog.showModal();
 
     try {
@@ -143,9 +151,13 @@ async function openOrderItems(row) {
         const items = await getResponseData(response);
         if (selectedOrderRow !== row) return; // another order was opened meanwhile
 
+        // Add up the items themselves, so this total always matches the list
+        const cents = items.reduce((sum, item) => sum + Math.round(Number(item.itemPrice) * 100), 0);
+        document.getElementById("itemsDialogTotal").textContent = formatPeso(cents / 100);
+
         orderItemsTableBody.innerHTML = "";
         if (items.length === 0) {
-            orderItemsTableBody.innerHTML = `<tr><td colspan="4">No items found.</td></tr>`;
+            orderItemsTableBody.innerHTML = `<tr><td colspan="3">No items found.</td></tr>`;
             return;
         }
 
@@ -192,7 +204,7 @@ function openStatusDialog(row) {
 function updateOrderRow(row, order) {
     const label = STATUS_LABELS[order.orderStatus];
     row.dataset.status = order.orderStatus;
-    row.cells[4].textContent = order.dateReceived || "\u2014";
+    row.cells[4].textContent = order.dateReceived ? formatDate(order.dateReceived) : "\u2014";
 
     const badge = row.cells[5].querySelector(".statusBadge");
     badge.textContent = label;

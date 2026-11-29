@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PharmaTrack Medicines</title>
-    <link rel="stylesheet" href="/admin/medicines/medicines.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
     <link rel="stylesheet" href="/shared/base.css">
     <link rel="stylesheet" href="/shared/layout.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <link rel="stylesheet" href="/admin/medicines/medicines.css">
     <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
 </head>
 <body>
@@ -28,30 +28,29 @@
                 <i class="fas fa-plus"></i> Add Stock
             </button>
         </div>
-        <table class="batchTable">
-            <thead>
-            <tr>
-                <th>Batch Number</th>
-                <th>Quantity Received</th>
-                <th>Remaining</th>
-                <th>Supplier</th>
-                <th>Expiry Date</th>
-                <th>Date Received</th>
-                <th>Actions</th>
-            </tr>
-            </thead>
-            <tbody id="batchTableBody">
-            <!-- Batches will be loaded here -->
-            </tbody>
-        </table>
-        </table>
+        <div class="batchTableWrap">
+            <table class="batchTable">
+                <thead>
+                <tr>
+                    <th>Batch Number</th>
+                    <th>Quantity Received</th>
+                    <th>Remaining</th>
+                    <th>Supplier</th>
+                    <th>Expiry Date</th>
+                    <th>Date Received</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="batchTableBody">
+                <!-- Batches will be loaded here -->
+                </tbody>
+            </table>
+        </div>
         <div id="batchPagination" class="batchPagination">
             <button type="button" id="batchPrevBtn">Previous</button>
             <div id="batchPageNumbers" class="batchPageNumbers"></div>
             <button type="button" id="batchNextBtn">Next</button>
         </div>
-    </div>
-</dialog>
     </div>
 </dialog>
 
@@ -236,14 +235,20 @@
         <!-- PAGE HEADER -->
         <div class="pageHeader">
             <h1>Medicines</h1>
-            <button type="button" id="addMedicineBtn" class="addMedicineBtn">
-                <i class="fa-solid fa-plus"></i>
-                Add Medicine
-            </button>
         </div>
 
         <!-- MEDICINE TABLE -->
         <div class="medicines">
+            <div class="tableHeader">
+                <div>
+                    <h2>Medicine Inventory</h2>
+                    <p>Total medicines: <span id="medicineCount">0</span>. Click a row to view its batches.</p>
+                </div>
+                <button type="button" id="addMedicineBtn" class="addMedicineBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Medicine
+                </button>
+            </div>
             <div id="medTable">
                 <table id="medicineTable">
                     <thead>
@@ -260,6 +265,8 @@
                     <tbody>
                     <tr class="medicineRow"
                         th:each="med : ${medicines}"
+                        th:with="stock=${#aggregates.sum(med.batches.![quantityRemaining]) ?: 0}"
+                        th:attr="data-stock=${stock}"
                         th:data-id="${med.medicineId}"
                         th:data-name="${med.genericMedicineName}"
                         th:data-brand="${med.medicineBrand}"
@@ -271,9 +278,14 @@
                         <td th:text="${med.genericMedicineName}"></td>
                         <td th:text="${med.medicineBrand}"></td>
                         <td th:text="${med.strength}"></td>
-                        <td th:text="${med.category}"></td>
+                        <td><span class="categoryBadge" th:text="${med.category}"></span></td>
                         <td th:text="${'₱' + #numbers.formatDecimal(med.sellingPrice, 1, 2)}"></td>
-                        <td th:text="${(#aggregates.sum(med.batches.![quantityRemaining]) ?: 0) + ' / ' + med.minStockLevel}"></td>
+                        <td>
+                            <span class="stockCount" th:text="${stock + ' / ' + med.minStockLevel}"></span>
+                            <span class="stockBadge"
+                                  th:classappend="${stock == 0 ? 'out' : (stock <= med.minStockLevel ? 'low' : 'ok')}"
+                                  th:text="${stock == 0 ? 'Out of stock' : (stock <= med.minStockLevel ? 'Low stock' : 'In stock')}"></span>
+                        </td>
                         <td class="actionsCell">
                             <div class="rowActions">
                                 <button type="button" class="editMedicineBtn" aria-label="Edit medicine">
@@ -285,6 +297,9 @@
                             </div>
                         </td>
                     </tr>
+                    <tr id="emptyRow" hidden>
+                        <td colspan="7">No medicines yet.</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -292,9 +307,9 @@
 
         <!-- PAGINATION -->
         <div id="pageButtons">
-            <button type="button" id="prevBtn">Previous</button>
+            <button type="button" id="prevBtn"><i class="fas fa-chevron-left"></i> Previous</button>
             <div id="pageNumbers"></div>
-            <button type="button" id="nextBtn">Next</button>
+            <button type="button" id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
         </div>
     </section>
 </main>
