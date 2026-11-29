@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,104 +10,152 @@
     <link rel="stylesheet" href="/staff/profile/profile.css">
     <link rel="icon" type="image/png" href="/assets/images/logo-icon.png">
     <script src="/shared/confirm-prompt.js"></script>
-    <script src="/staff/profile/profile.js"></script>
+    <script src="/staff/profile/profile.js" defer></script>
 </head>
 
 <body>
 
-    <aside id="mainFrame1">
-        <div class="logo"></div>
-    </aside>
+<aside id="mainFrame1">
+    <div class="logo"></div>
+</aside>
 
 <!--- NAVIGATION BAR --->
 
-    <nav>
-        <button id="navbtn"><div id="navlogo"></div>PharmaTrack</button>
+<nav th:replace="~{fragments/nav :: nav('profile')}"></nav>
 
-        <section id="navcontainer">
-            <a href="/staff/dashboard"><i class="fas fa-th-large"></i>Dashboard</a>
-            <a href="/staff/medicines"><i class="fas fa-capsules"></i>Medicines</a>
-            <a href="/staff/sales"><i class="fas fa-shopping-cart"></i>Sales</a>
-            <a href="/staff/reports"><i class="fas fa-chart-line"></i>Reports</a>
-            <a href="/staff/profile" class="currentTab"><i class="fas fa-user"></i>Profile</a>
-            <button id="LogoutBtn" class="logoutbtn" type="button" onclick="confirmPrompt()"><i class="fas fa-right-from-bracket"></i>Log Out</button>
-        </section>
-    </nav>
 
 <!--- MAIN CONTENT --->
-        
-    <main>
-        <section id="content" class="content">
-            <h1>Profile</h1>
-            <div id="profileForm" class="profileForm">
-                <h2>My Profile</h2>
-                <form>
-                    <div>
-                        <label for="employeeId">Employee ID</label>
-                        <input type="text" id="employeeId" name="employeeId">
-                    </div>
-                    
-                    <div>
-                        <label for="employeeName">Employee Name</label>
-                        <input type="text" id="employeeName" name="employeeName">
+
+<main>
+    <section id="content" class="content">
+        <h1>Profile</h1>
+
+        <p class="alert alert-success" role="status"
+           th:if="${successMessage}" th:text="${successMessage}"></p>
+
+        <div id="profileForm" class="profileForm">
+            <div class="profile-banner">
+                <div class="avatar" aria-hidden="true"
+                     th:text="${#strings.isEmpty(profile.fullName) ? '?' : #strings.toUpperCase(#strings.substring(profile.fullName, 0, 1))}">J</div>
+                <div class="identity">
+                    <h2 th:text="${profile.fullName}">Juan Dela Cruz</h2>
+                    <p th:text="|@${profile.username}|">@juan</p>
+                </div>
+                <span class="role-badge" th:text="${profile.role}">EMPLOYEE</span>
+            </div>
+
+            <form id="detailsForm" th:action="@{/profile/update}" method="post">
+                <h3>Account Details</h3>
+
+                <p class="alert alert-error" role="alert"
+                   th:if="${profileError}" th:text="${profileError}"></p>
+
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="employeeId">Employee ID <i class="fas fa-lock" aria-hidden="true"></i></label>
+                        <input type="text" id="employeeId" readonly
+                               th:value="|EMP-${#numbers.formatInteger(profile.userId, 3)}|">
                     </div>
 
-                    <div>
+                    <div class="field">
+                        <label for="employeeRole">Role <i class="fas fa-lock" aria-hidden="true"></i></label>
+                        <input type="text" id="employeeRole" readonly th:value="${profile.role}">
+                    </div>
+
+                    <div class="field">
+                        <label for="fullName">Employee Full Name</label>
+                        <input type="text" id="fullName" name="fullName" class="editable"
+                               maxlength="100" autocomplete="name" required
+                               th:value="${typedFullName != null} ? ${typedFullName} : ${profile.fullName}"
+                               th:attr="data-saved=${profile.fullName}">
+                    </div>
+
+                    <div class="field">
                         <label for="username">Username</label>
-                        <input type="text" id="employeeName" name="username">
-                    </div>
-                    
-                    <div id="password">
-                        <label for="password">Password</label>
-                        <input type="text" id="employeeName" name="password">
-                        <button id="changePassShowBtn" type="button" onclick="changePassShow()">Change Password</button>
-                    </div>
-                    
-                    <div>
-                        <label for="employeeRole">Role</label>
-                        <input type="text" id="employeeName" name="employeeRole">
-                    </div>
-                </form>
-            </div>
-
-            <div id="changePassword" class="hideContent">
-                <form>
-                    <h3>Change Password</h3>
-                    <div>
-                        <label for="currPass">Current Password</label>
-                        <input type="password" id="currPass" name="currPass">
-                    </div>
-                    
-                    <div>
-                        <label for="newPass">New Password</label>
-                        <input type="password" id="newPass" name="newPass">
+                        <input type="text" id="username" name="username" class="editable"
+                               maxlength="50" autocomplete="off" required
+                               th:value="${typedUsername != null} ? ${typedUsername} : ${profile.username}"
+                               th:attr="data-saved=${profile.username}">
                     </div>
 
-                    <div>
-                        <label for="rePass">Retype New Password</label>
-                        <input type="password" id="rePass" name="rePass">
-                    </div>
-
-                    <div>
-                        <input type="submit" id="changePassBtn" class="changePassBtn" name="changePassBtn" value="Change Password">
-                    </div>
-                </form>
-            </div>
-
-            <div id="logoutConfirm" class="hideContent">
-                <div>
-                    <h3>Logout Confirmation</h3>
-                    <h4>Are you sure you want to logout?</h4>
-                    <div>
-                        <button>Logout</button>
-                        <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                    <div class="field wide">
+                        <label for="passwordDisplay">Password</label>
+                        <div class="password-row">
+                            <!-- Placeholder only. The real password is never sent to the page. -->
+                            <input type="text" id="passwordDisplay" value="••••••••" readonly>
+                            <button id="changePassShowBtn" type="button" class="btn btn-secondary">
+                                <i class="fas fa-key"></i>Change Password
+                            </button>
+                        </div>
                     </div>
                 </div>
+
+                <div class="form-actions">
+                    <button type="button" id="resetBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="saveBtn" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="logoutConfirm" class="hideContent">
+            <div>
+                <h3>Logout Confirmation</h3>
+                <h4>Are you sure you want to logout?</h4>
+                <div>
+                    <button type="submit" form="logoutForm">Logout</button>
+                    <button id="cancelLogoutBtn" type="button" onclick="confirmPrompt()">Cancel</button>
+                </div>
             </div>
-        </section>
-    </main>
+        </div>
 
+        <form id="logoutForm" th:action="@{/logout}" method="post" hidden></form>
+    </section>
+</main>
 
+<dialog id="changePassword" aria-labelledby="passwordTitle"
+        th:attr="data-open=${passwordError != null}">
+    <form th:action="@{/profile/password}" method="post">
+        <div class="dialog-header">
+            <h3 id="passwordTitle">Change Password</h3>
+            <button type="button" class="icon-btn" data-close aria-label="Close">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <p class="alert alert-error" role="alert"
+               th:if="${passwordError}" th:text="${passwordError}"></p>
+
+            <div class="field">
+                <label for="currPass">Current Password</label>
+                <input type="password" id="currPass" name="currPass"
+                       autocomplete="current-password" required autofocus>
+            </div>
+
+            <div class="field">
+                <label for="newPass">New Password</label>
+                <input type="password" id="newPass" name="newPass"
+                       autocomplete="new-password" minlength="8" maxlength="72" required>
+                <small>At least 8 characters.</small>
+            </div>
+
+            <div class="field">
+                <label for="rePass">Retype New Password</label>
+                <input type="password" id="rePass" name="rePass"
+                       autocomplete="new-password" minlength="8" maxlength="72" required>
+            </div>
+
+            <label class="show-pass">
+                <input type="checkbox" id="showPass"> Show passwords
+            </label>
+        </div>
+
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+            <button type="submit" id="changePassBtn" class="btn btn-primary">Change Password</button>
+        </div>
+    </form>
+</dialog>
 
 </body>
 

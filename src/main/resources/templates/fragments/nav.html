@@ -14,8 +14,8 @@
            th:classappend="${active == 'orders'} ? 'currentTab'"><i class="fas fa-truck"></i>Orders</a>
         <a th:if="${allowedPages.contains('/sales')}" th:href="@{/sales}"
            th:classappend="${active == 'sales'} ? 'currentTab'"><i class="fas fa-shopping-cart"></i>Sales</a>
-        <a th:if="${allowedPages.contains('/reports')}" th:href="@{/reports}"
-           th:classappend="${active == 'reports'} ? 'currentTab'"><i class="fas fa-chart-line"></i>Reports</a>
+        <a th:if="${allowedPages.contains('/profile')}" th:href="@{/profile}"
+           th:classappend="${active == 'profile'} ? 'currentTab'"><i class="fas fa-user"></i>Profile</a>
         <a th:if="${allowedPages.contains('/users')}" th:href="@{/users}"
            th:classappend="${active == 'users'} ? 'currentTab'"><i class="fas fa-user"></i>Users</a>
 

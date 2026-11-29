@@ -24,14 +24,22 @@
     <section class="content">
         <h1>Users</h1>
 
+        <div class="alert alert-success" role="status"
+             th:if="${successMessage}" th:text="${successMessage}"></div>
+
         <div class="Users" id="userManagement">
-            <div id="userTable">
-                <h2>PharmaTrack Accounts</h2>
+            <div class="table-header">
+                <div>
+                    <h2>PharmaTrack Accounts</h2>
+                    <p th:text="|Total accounts: ${#lists.size(users)}|">Total accounts: 0</p>
+                </div>
 
-                <a href="/admin/users/add" id="addAcc">
+                <button type="button" id="addAcc" class="btn btn-primary">
                     <i class="fas fa-plus"></i>Add Account
-                </a>
+                </button>
+            </div>
 
+            <div id="userTable">
                 <table>
                     <thead>
                     <tr>
@@ -40,71 +48,38 @@
                         <th>Username</th>
                         <th>Role</th>
                         <th>Status</th>
-                        <th></th>
+                        <th>Action</th>
                     </tr>
                     </thead>
 
                     <tbody>
-                    <tr>
-                        <td>EMP-001</td>
-                        <td>John Doe</td>
-                        <td>JohnDoe</td>
-                        <td>EMPLOYEE</td>
-                        <td>ACTIVE</td>
+                    <tr th:each="account : ${users}"
+                        th:with="active=${account.accountStatus.name() == 'ACTIVE'}">
+                        <td th:text="|EMP-${#numbers.formatInteger(account.userId, 3)}|">EMP-001</td>
+                        <td th:text="${account.fullName}">John Doe</td>
+                        <td th:text="${account.username}">JohnDoe</td>
                         <td>
-                            <form action="/admin/users/1/deactivate" method="post">
-                                <button type="submit">Deactivate</button>
+                            <span class="badge badge-role" th:text="${account.role}">EMPLOYEE</span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${active} ? 'badge-active' : 'badge-inactive'"
+                                  th:text="${account.accountStatus}">ACTIVE</span>
+                        </td>
+                        <td>
+                            <form th:if="${active}" method="post"
+                                  th:action="@{/users/{id}/deactivate(id=${account.userId})}">
+                                <button type="submit" class="btn btn-small btn-danger">Deactivate</button>
+                            </form>
+                            <form th:unless="${active}" method="post"
+                                  th:action="@{/users/{id}/activate(id=${account.userId})}">
+                                <button type="submit" class="btn btn-small btn-success">Activate</button>
                             </form>
                         </td>
                     </tr>
 
-                    <tr>
-                        <td>EMP-002</td>
-                        <td>Jane Doe</td>
-                        <td>JaneReze</td>
-                        <td>ADMIN</td>
-                        <td>ACTIVE</td>
-                        <td>
-                            <form action="/admin/users/2/deactivate" method="post">
-                                <button type="submit">Deactivate</button>
-                            </form>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+                    <tr th:if="${#lists.isEmpty(users)}">
+                        <td colspan="6" class="empty-state">No accounts yet.</td>
                     </tr>
                     </tbody>
                 </table>
@@ -112,12 +87,75 @@
         </div>
 
         <div id="pageButtons">
-            <button id="prevBtn">Previous</button>
-            <button id="currBtn">1</button>
-            <button id="nextBtn">Next</button>
+            <button type="button" id="prevBtn" disabled>
+                <i class="fas fa-chevron-left"></i>Previous
+            </button>
+            <button type="button" id="currBtn">1</button>
+            <button type="button" id="nextBtn" disabled>
+                Next<i class="fas fa-chevron-right"></i>
+            </button>
         </div>
     </section>
 </main>
+
+<dialog id="addUserDialog" aria-labelledby="dialogTitle"
+        th:attr="data-open=${dialogError != null}">
+    <form id="addUserForm" method="post"
+          th:action="@{/users/save}" th:object="${newUser}">
+
+        <div class="dialog-header">
+            <h2 id="dialogTitle">Add Account</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Close">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="dialog-body">
+            <div class="alert alert-error" role="alert"
+                 th:if="${dialogError}" th:text="${dialogError}"></div>
+
+            <div class="field">
+                <label for="fullName">Full Name</label>
+                <input type="text" th:field="*{fullName}" maxlength="100"
+                       placeholder="e.g. Juan Dela Cruz" autocomplete="off" required autofocus>
+            </div>
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" th:field="*{username}" maxlength="50"
+                       placeholder="Enter a username" autocomplete="off" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" th:field="*{password}" minlength="8" maxlength="72"
+                           placeholder="Enter a password" autocomplete="new-password" required>
+                    <button type="button" class="icon-btn" id="togglePassword"
+                            aria-label="Show password" aria-pressed="false">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <small>At least 8 characters.</small>
+            </div>
+
+            <div class="field">
+                <label for="role">Role</label>
+                <select th:field="*{role}" required>
+                    <option value="">Select a role</option>
+                    <option th:each="r : ${roles}" th:value="${r.name()}" th:text="${r}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="dialog-footer">
+            <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+    </form>
+</dialog>
+
 <script src="/shared/navigation.js"></script>
+<script src="/admin/users/users.js"></script>
 </body>
 </html>

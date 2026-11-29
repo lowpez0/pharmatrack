@@ -2,138 +2,378 @@
     transition: none;
 }
 
-.content{
+/* ---------- Shared values ---------- */
+.content,
+#changePassword {
+    --accent: var(--reed, #A61D1D);
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+}
+
+.content {
     display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    justify-content: flex-start;
-    align-items: flex-start;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
     overflow: auto;
 }
 
-.profileForm{
-    height: auto;
+.content > * {
+    flex-shrink: 0;
 }
 
-.profileForm > h2{
+.content > h1 {
+    align-self: flex-start;
+}
+
+/* ---------- Profile card ---------- */
+.content #profileForm {
+    box-sizing: border-box;
     width: 100%;
+    max-width: 820px;
     height: auto;
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
-.profileForm form{
+#profileForm .profile-banner {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, #5f1616, #a61d1d);
+    color: #ffffff;
 }
 
-.profileForm > form > div{
-    display: inline-block;
-    margin: 10px 10% 10px 10px;
+#profileForm .avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #8c1818;
+    font-size: 28px;
+    font-weight: 700;
 }
 
-.profileForm > form > div *, .changePassword form div *{
+#profileForm .identity {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#profileForm .identity h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+#profileForm .identity p {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+
+#profileForm .role-badge {
+    padding: 5px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+#profileForm #detailsForm {
     display: block;
+    margin: 0;
+    padding: 24px 28px;
 }
 
-.profileForm div label, .changePassword form div label{
-    height: 16px;
-    width: 265px;
+#detailsForm h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#detailsForm .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+#detailsForm .wide {
+    grid-column: 1 / -1;
+}
+
+#detailsForm .password-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#detailsForm .password-row input {
+    flex: 1;
+    min-width: 160px;
+}
+
+#detailsForm .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- Fields (card and dialog) ---------- */
+#detailsForm .field,
+#changePassword .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    text-align: left;
+}
+
+#detailsForm .field label,
+#changePassword .field label {
     font-size: 13px;
     font-weight: 600;
 }
 
-.profileForm form div input, .changePassword form div input{
-    height: 36px;
-    width: 265px;
-    background: #e8e8e8;
-    border: 1px solid #616161;
-    border-radius: 6px;
-}
-
-#password > button{
-    width: auto;
-    height: 13px;
-    padding: 0;
+#detailsForm .field label i {
+    margin-left: 4px;
+    color: #9ca3af;
     font-size: 11px;
-    font-weight: 600;
-    color: #0052af;
-    text-decoration: underline;
-    border: none;
-    background: none;
-    cursor: pointer;
 }
 
-@media (max-width: 1600px){
-    .profileForm > form > div{
-        margin: 20px;
-    }
-    #password{
-        margin-bottom: 0px;
-    }
-}
-
-@media (max-width: 1000px) {
-    .profileForm > form{
-        justify-content: center;
-    }
-
-    .profileForm > form > div{
-        margin: 20px 20px;
-    }
-}
-
-/* Change Password */
-
-.content .changePassword{
+#detailsForm .field input,
+#changePassword .field input {
+    box-sizing: border-box;
     width: 100%;
-    height: 95%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    background: none;
-    border: none;
-}
-
-.content .changePassword > form{
-    aspect-ratio: 1 / 1;
-    height: auto;
-    padding: 20px;
+    height: 42px;
+    padding: 0 12px;
     background: #ffffff;
-    border: 1px solid #ababab;
-    border-radius: 20px;
-    box-shadow: -5px 5px 10px #ababab;
+    color: var(--text);
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
 }
 
-.content .changePassword form h3{
-    margin: 0;
-    font-family: 'Poppins';
-    font-size: 28px;
-    font-weight: 600;
+#detailsForm .field input:focus,
+#changePassword .field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(166, 29, 29, 0.15);
 }
 
-.content .changePassword form label{
-    margin-top: 10px;
+/* Fields that can't be edited */
+#detailsForm .field input[readonly] {
+    background: #f3f4f6;
+    color: var(--muted);
+    border-color: var(--border);
+    box-shadow: none;
+    cursor: default;
 }
 
-.content .changePassword form .changePassBtn{
-    margin-top: 20px;
-    padding: 0px 10px;
-    background: #a61d1d;
-    border: 1px solid #252525;
-    border-radius: 100px;
-    color: #ffffff;
-    font-size: 15px;
+#changePassword .field small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- Buttons ---------- */
+#detailsForm .btn,
+#changePassword .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
 
-.content .changePassword form .changePassBtn:hover{
-    filter: brightness(95%);
+#detailsForm .btn-primary,
+#changePassword .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
 }
 
-.content .changePassword form .changePassBtn:active{
-    transform: scale(1.05);
+#detailsForm .btn-primary:hover:enabled,
+#changePassword .btn-primary:hover {
+    filter: brightness(90%);
+}
+
+#detailsForm .btn-secondary,
+#changePassword .btn-secondary {
+    background: #ffffff;
+    color: var(--text);
+    border-color: #d1d5db;
+}
+
+#detailsForm .btn-secondary:hover:enabled,
+#changePassword .btn-secondary:hover {
+    background: #f3f4f6;
+}
+
+#detailsForm .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#detailsForm .btn:focus-visible,
+#changePassword button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Messages ---------- */
+.content .alert,
+#changePassword .alert {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.content > .alert {
+    max-width: 820px;
+}
+
+#detailsForm .alert {
+    margin-bottom: 16px;
+}
+
+.content .alert-success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.content .alert-error,
+#changePassword .alert-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+/* ---------- Change password dialog ---------- */
+/* No "display" here, or the dialog would show even when closed */
+#changePassword {
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    background: #ffffff;
+    color: var(--text);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+#changePassword::backdrop {
+    background: rgba(17, 24, 39, 0.5);
+}
+
+#changePassword form {
+    margin: 0;
+}
+
+#changePassword .dialog-header,
+#changePassword .dialog-footer {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+}
+
+#changePassword .dialog-header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+#changePassword h3 {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#changePassword .dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 24px;
+}
+
+#changePassword .dialog-footer {
+    justify-content: flex-end;
+    gap: 10px;
+    background: #f9fafb;
+    border-top: 1px solid var(--border);
+}
+
+#changePassword .show-pass {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#changePassword .show-pass input {
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+#changePassword .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#changePassword .icon-btn:hover {
+    background: #f3f4f6;
+    color: var(--text);
+}
+
+@media (max-width: 700px) {
+    #detailsForm .field-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #profileForm .profile-banner,
+    #profileForm #detailsForm {
+        padding: 20px;
+    }
 }

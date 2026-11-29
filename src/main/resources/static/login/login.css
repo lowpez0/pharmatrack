@@ -16,7 +16,6 @@ header{
     align-items: center;
     font-family: 'Poppins';
     animation: slide 0.25s ease-out forwards;
-    animation-delay: 2.5s;
     transform: translateY(-100%);
     z-index: 2;
 }
@@ -51,7 +50,6 @@ main section{
     display: grid;
     grid-template-columns: 1fr 1fr;
     animation: slide 0.25s ease-out forwards;
-    animation-delay: 2.5s;
     transform: translateY(100%);
 }
 

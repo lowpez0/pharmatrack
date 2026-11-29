@@ -20,7 +20,7 @@ public class AccessPolicy {
             "/sales", EVERYONE,
             "/medicines", EVERYONE,
             "/orders", ADMIN_ONLY,
-            "/reports", ADMIN_ONLY,
+            "/profile", EVERYONE,
             "/users", ADMIN_ONLY
     );
 

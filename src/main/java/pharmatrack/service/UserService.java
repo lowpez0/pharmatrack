@@ -16,6 +16,8 @@ import java.util.List;
 @Transactional
 public class UserService {
 
+    private static final int MIN_PASSWORD_LENGTH = 8;
+
     private final UserRepository userRepo;
     private final PasswordEncoder passwordEncoder;
 
@@ -26,10 +28,26 @@ public class UserService {
     }
 
     public User createUser(User user) {
-        if(userRepo.existsByUsername(user.getUsername())) {
+        // authenticate() trims the username, so store it trimmed as well
+        String username = user.getUsername() == null ? "" : user.getUsername().trim();
+        String fullName = user.getFullName() == null ? "" : user.getFullName().trim();
+        String password = user.getPassword();
+
+        validateNames(fullName, username);
+        if (password == null || password.isBlank() || password.length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException(
+                    "Password must be at least " + MIN_PASSWORD_LENGTH + " characters.");
+        }
+        if (user.getRole() == null) {
+            throw new IllegalArgumentException("Please select a role.");
+        }
+        if (userRepo.existsByUsername(username)) {
             throw new IllegalArgumentException("Username already exists.");
         }
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        user.setUsername(username);
+        user.setFullName(fullName);
+        user.setPassword(passwordEncoder.encode(password));
         user.setAccountStatus(AccountStatus.ACTIVE);
 
         return userRepo.save(user);
@@ -96,6 +114,55 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(newPassword));
 
         userRepo.save(user);
+    }
+
+    // Used by the profile page: only the full name and username can change here
+    public User updateOwnProfile(int userId, String fullName, String username) {
+        User user = getUserById(userId);
+        String newFullName = fullName == null ? "" : fullName.trim();
+        String newUsername = username == null ? "" : username.trim();
+
+        validateNames(newFullName, newUsername);
+
+        // Another account with this username blocks it; your own (e.g. changing letter case) doesn't
+        boolean taken = userRepo.findByUsername(newUsername)
+                .filter(other -> other.getUserId() != userId)
+                .isPresent();
+        if (taken) {
+            throw new IllegalArgumentException("Username already exists.");
+        }
+
+        user.setFullName(newFullName);
+        user.setUsername(newUsername);
+
+        return userRepo.save(user);
+    }
+
+    private void validateNames(String fullName, String username) {
+        if (fullName.isEmpty() || fullName.length() > 100) {
+            throw new IllegalArgumentException("Full name is required (up to 100 characters).");
+        }
+        if (username.isEmpty() || username.length() > 50) {
+            throw new IllegalArgumentException("Username is required (up to 50 characters).");
+        }
+    }
+
+    public void changeOwnPassword(int userId, String currentPassword,
+                                  String newPassword, String retypedPassword) {
+        User user = getUserById(userId);
+
+        if (currentPassword == null || !passwordEncoder.matches(currentPassword, user.getPassword())) {
+            throw new IllegalArgumentException("Current password is incorrect.");
+        }
+        if (newPassword == null || newPassword.isBlank() || newPassword.length() < MIN_PASSWORD_LENGTH) {
+            throw new IllegalArgumentException(
+                    "New password must be at least " + MIN_PASSWORD_LENGTH + " characters.");
+        }
+        if (!newPassword.equals(retypedPassword)) {
+            throw new IllegalArgumentException("New passwords do not match.");
+        }
+
+        changePassword(userId, newPassword);
     }
 
     public User authenticate(String username, String rawPassword, UserRole selectedRole) {

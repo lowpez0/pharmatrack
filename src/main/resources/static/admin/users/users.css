@@ -1,45 +1,372 @@
+/* ---------- Shared values ---------- */
+.content,
+#addUserDialog {
+    --accent: var(--reed, #A61D1D);
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+}
+
 .content {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 16px;
 }
-h2 {
-    height: auto;
+
+/* ---------- Card ---------- */
+.Users {
     display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.table-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.table-header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Table ---------- */
+#userTable {
+    flex: 1;
+    width: 100%;
+    overflow: auto;
+}
+
+#userTable table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#userTable th,
+#userTable td {
+    padding: 12px 16px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+#userTable th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f9fafb;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+#userTable tbody tr:hover {
+    background: #fdf5f5;
+}
+
+#userTable form {
     margin: 0;
 }
-#addAcc {
-    display: flex;
-    width: 170px;
-    height: 26px;
-    margin-top: -30px;
-    margin-left: auto;
-    border-radius: 28px;
-    border-width: 1px;
-    background: var(--reed, #A61D1D);
+
+#userTable .empty-state {
+    padding: 40px 16px;
+    color: var(--muted);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.badge-role {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+.badge-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-inactive {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.15s, background-color 0.15s;
+}
+
+.btn-primary {
+    background: var(--accent);
     color: #ffffff;
-    opacity: 1;
-    align-items:center;
 }
 
-#addAcc i {
-    margin-right: 45px;
+.btn-primary:hover {
+    filter: brightness(0.88);
 }
 
+.btn-secondary {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: var(--text);
+}
 
-.Users {
+.btn-secondary:hover {
+    background: #f3f4f6;
+}
+
+.btn-small {
+    min-width: 104px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+.btn-danger {
+    background: #ffffff;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-danger:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-success {
+    background: #ffffff;
+    border-color: #166534;
+    color: #166534;
+}
+
+.btn-success:hover {
+    background: #166534;
+    color: #ffffff;
+}
+
+.content button:focus-visible,
+#addUserDialog button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Messages ---------- */
+.alert {
+    box-sizing: border-box;
     width: 100%;
-    height: 87.5%;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+/* ---------- Pagination ---------- */
+#pageButtons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+#pageButtons button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 38px;
+    height: 36px;
+    padding: 0 14px;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+#pageButtons #currBtn {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+#pageButtons button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* ---------- Add account dialog ---------- */
+#addUserDialog {
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    margin: auto; /* keeps it centered even if base.css resets margins */
+    padding: 0;
+    overflow: auto;
+    background: #ffffff;
+    color: var(--text);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+#addUserDialog::backdrop {
+    background: rgba(17, 24, 39, 0.5);
+}
+
+#addUserDialog form {
+    margin: 0;
+}
+
+.dialog-header,
+.dialog-footer {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+}
+
+.dialog-header {
     justify-content: space-between;
-    align-content: space-between;
-    overflow: auto;
+    border-bottom: 1px solid var(--border);
 }
 
-#userTable {
+.dialog-header h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 24px;
+}
+
+.dialog-footer {
+    justify-content: flex-end;
+    gap: 10px;
+    background: #f9fafb;
+    border-top: 1px solid var(--border);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.field small {
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+#addUserDialog input,
+#addUserDialog select {
+    box-sizing: border-box;
     width: 100%;
-    max-height: 90%;
-    overflow: auto;
+    height: 42px;
+    padding: 0 12px;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
 }
 
-#userManagement tr th, #userManagement tr td {
-    text-align: center;
+#addUserDialog input:focus,
+#addUserDialog select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(166, 29, 29, 0.15);
+}
+
+.password-wrap {
+    position: relative;
+}
+
+#addUserDialog .password-wrap input {
+    padding-right: 44px;
+}
+
+.password-wrap .icon-btn {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background: #f3f4f6;
+    color: var(--text);
 }
