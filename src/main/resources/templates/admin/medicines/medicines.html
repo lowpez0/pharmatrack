@@ -37,6 +37,7 @@
                 <th>Supplier</th>
                 <th>Expiry Date</th>
                 <th>Date Received</th>
+                <th>Actions</th>
             </tr>
             </thead>
             <tbody id="batchTableBody">
@@ -130,6 +131,47 @@
             <button type="button" id="cancelMedicineBtn">Cancel</button>
             <button type="submit" id="saveMedicineBtn">Save Medicine</button>
         </div>
+    </form>
+</dialog>
+
+<dialog id="editBatchDialog">
+    <div class="dialogHeader">
+        <div>
+            <h2>Edit Batch</h2>
+            <p id="editBatchMedicineName"></p>
+        </div>
+        <button type="button" id="closeEditBatchDialog">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <form id="editBatchForm">
+        <div class="addBatchInputs">
+            <div>
+                <label for="editBatchNumber">Batch Number</label>
+                <input type="text" id="editBatchNumber" name="batchNumber" required>
+            </div>
+            <div>
+                <label for="editQuantityReceived">Quantity Received</label>
+                <input type="number" id="editQuantityReceived" name="quantityReceived" min="1" required>
+            </div>
+            <div>
+                <label for="editSupplier">Supplier</label>
+                <input type="text" id="editSupplier" name="supplier" required>
+            </div>
+            <div>
+                <label for="editExpiryDate">Expiry Date</label>
+                <input type="date" id="editExpiryDate" name="expiryDate" required>
+            </div>
+            <div>
+                <label for="editDateReceived">Date Received</label>
+                <input type="date" id="editDateReceived" name="dateReceived" required>
+            </div>
+        </div>
+        <div class="addBatchActions">
+            <button type="button" id="cancelEditBatch">Cancel</button>
+            <button type="submit">Update Batch</button>
+        </div>
+
     </form>
 </dialog>
 

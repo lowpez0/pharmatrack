@@ -34,6 +34,17 @@ public class BatchService {
                         medicineId, 0, LocalDate.now());
     }
 
+    // Returns all batches belonging to a medicine for admin viewing
+    public List<Batch> getAllBatchesByMedicineId(Integer medicineId) {
+
+        if (!medicineRepository.existsById(medicineId)) {
+            throw new EntityNotFoundException("Medicine not found");
+        }
+
+        return batchRepository
+                .findByMedicine_MedicineIdOrderByExpiryDateAsc(medicineId);
+    }
+
     @Transactional
     public Batch saveBatch(Integer medicineId, Batch batch) {
 
@@ -41,13 +52,47 @@ public class BatchService {
                 .orElseThrow(() ->
                         new EntityNotFoundException("Medicine not found"));
 
+        if (batch.getBatchNumber() == null ||
+                batch.getBatchNumber().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Batch number is required");
+        }
+
+        if (batch.getSupplier() == null ||
+                batch.getSupplier().isBlank()) {
+            throw new IllegalArgumentException(
+                    "Supplier is required");
+        }
+
         if (batch.getQuantityReceived() <= 0) {
             throw new IllegalArgumentException(
                     "Received quantity must be greater than zero");
         }
 
+        if (batch.getExpiryDate() == null ||
+                batch.getExpiryDate().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Expiry date cannot be in the past");
+        }
+
+        if (batch.getDateReceived() == null ||
+                batch.getDateReceived().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                    "Date received cannot be in the future");
+        }
+
+        if (batch.getExpiryDate().isBefore(batch.getDateReceived())) {
+            throw new IllegalArgumentException(
+                    "Expiry date cannot be before the date received");
+        }
+
+        batch.setBatchNumber(batch.getBatchNumber().trim());
+        batch.setSupplier(batch.getSupplier().trim());
         batch.setQuantityRemaining(batch.getQuantityReceived());
+        batch.setMedicine(medicine);
+
         medicine.addBatch(batch);
+
         return batchRepository.save(batch);
     }
 
@@ -87,13 +132,18 @@ public class BatchService {
     }
 
     @Transactional
-    public Batch updateBatch(Integer batchId, Batch updatedBatch) {
-
+    public Batch updateBatch(Integer medicineId, Integer batchId, Batch updatedBatch) {
         Batch existingBatch = batchRepository.findById(batchId)
-                .orElseThrow(() ->
-                        new EntityNotFoundException("Batch not found"));
+                .orElseThrow(() -> new EntityNotFoundException("Batch not found"));
 
-        // instances when admin incorrectly inputs wrong quantity_received
+        // Make sure the batch belongs to the medicine in the URL.
+        if (!existingBatch.getMedicine().getMedicineId().equals(medicineId)) {
+            throw new EntityNotFoundException("Batch not found for this medicine");
+        }
+
+        validateBatch(updatedBatch);
+
+        // Calculate how many units have already been deducted.
         int quantitySold = existingBatch.getQuantityReceived()
                 - existingBatch.getQuantityRemaining();
 
@@ -104,8 +154,8 @@ public class BatchService {
                     "Received quantity cannot be less than the quantity already deducted");
         }
 
-        existingBatch.setBatchNumber(updatedBatch.getBatchNumber());
-        existingBatch.setSupplier(updatedBatch.getSupplier());
+        existingBatch.setBatchNumber(updatedBatch.getBatchNumber().trim());
+        existingBatch.setSupplier(updatedBatch.getSupplier().trim());
         existingBatch.setExpiryDate(updatedBatch.getExpiryDate());
         existingBatch.setDateReceived(updatedBatch.getDateReceived());
 
@@ -113,6 +163,50 @@ public class BatchService {
         existingBatch.setQuantityRemaining(newQuantityReceived - quantitySold);
 
         return existingBatch;
+    }
+
+    @Transactional
+    public void deleteBatch(Integer medicineId, Integer batchId) {
+        Batch existingBatch = batchRepository.findById(batchId)
+                .orElseThrow(() -> new EntityNotFoundException("Batch not found"));
+
+        if (!existingBatch.getMedicine().getMedicineId().equals(medicineId)) {
+            throw new EntityNotFoundException("Batch not found for this medicine");
+        }
+
+        // Prevent deleting batches that have already had stock deducted.
+        if (existingBatch.getQuantityReceived() != existingBatch.getQuantityRemaining()) {
+            throw new IllegalArgumentException(
+                    "This batch cannot be deleted because some of its stock has already been deducted");
+        }
+
+        batchRepository.delete(existingBatch);
+    }
+
+    private void validateBatch(Batch batch) {
+        if (batch.getBatchNumber() == null || batch.getBatchNumber().isBlank()) {
+            throw new IllegalArgumentException("Batch number is required");
+        }
+
+        if (batch.getSupplier() == null || batch.getSupplier().isBlank()) {
+            throw new IllegalArgumentException("Supplier is required");
+        }
+
+        if (batch.getQuantityReceived() <= 0) {
+            throw new IllegalArgumentException("Received quantity must be greater than zero");
+        }
+
+        if (batch.getExpiryDate() == null || batch.getDateReceived() == null) {
+            throw new IllegalArgumentException("Expiry date and date received are required");
+        }
+
+        if (batch.getDateReceived().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Date received cannot be in the future");
+        }
+
+        if (batch.getExpiryDate().isBefore(batch.getDateReceived())) {
+            throw new IllegalArgumentException("Expiry date cannot be before date received");
+        }
     }
 
 
