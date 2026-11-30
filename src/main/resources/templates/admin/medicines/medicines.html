@@ -100,7 +100,7 @@
         <button type="button" id="closeMedicineDialog">&times;</button>
     </div>
     <form id="addMedicineForm"
-          th:action="@{/admin/medicines}"
+          th:action="@{/medicines}"
           th:object="${medicine}"
           method="post">
         <div th:if="${errorMessage}" class="errorMessage" th:text="${errorMessage}"></div>

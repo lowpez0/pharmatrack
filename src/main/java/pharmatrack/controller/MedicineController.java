@@ -44,7 +44,7 @@ public class MedicineController {
 
         try {
             medicineService.createMedicine(medicine);
-            return "redirect:/admin/medicines";
+            return "redirect:/medicines";
 
         } catch (IllegalArgumentException e) {
             model.addAttribute("errorMessage", e.getMessage());
