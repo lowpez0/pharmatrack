@@ -17,7 +17,7 @@
         <a th:if="${allowedPages.contains('/profile')}" th:href="@{/profile}"
            th:classappend="${active == 'profile'} ? 'currentTab'"><i class="fas fa-user"></i>Profile</a>
         <a th:if="${allowedPages.contains('/users')}" th:href="@{/users}"
-           th:classappend="${active == 'users'} ? 'currentTab'"><i class="fas fa-user"></i>Users</a>
+           th:classappend="${active == 'users'} ? 'currentTab'"><i class="fas fa-users"></i>Users</a>
 
         <form th:action="@{/logout}" method="post" onsubmit="return confirm('Are you sure you want to log out?')">
             <button type="submit" class="logoutbtn"><i class="fas fa-right-from-bracket"></i>Log Out</button>

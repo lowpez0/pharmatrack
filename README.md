@@ -1,5 +1,40 @@
 # PharmaTrack
 
+<p align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <strong>Dashboard</strong><br>
+        <img src="images/dashboard.png" width="400">
+      </td>
+      <td align="center">
+        <strong>Medicines</strong><br>
+        <img src="images/medicines.png" width="400">
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Orders</strong><br>
+        <img src="images/orders.png" width="400">
+      </td>
+      <td align="center">
+        <strong>Sales</strong><br>
+        <img src="images/sales.png" width="400">
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <strong>Profile</strong><br>
+        <img src="images/profile.png" width="400">
+      </td>
+      <td align="center">
+        <strong>Users</strong><br>
+        <img src="images/users.png" width="400">
+      </td>
+    </tr>
+  </table>
+</p>
+
 A web-based inventory and point-of-sale (POS) system for small to medium-sized retail pharmacies in the Philippines.
 
 ## Admin-only features
