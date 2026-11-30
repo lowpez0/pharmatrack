@@ -4,6 +4,7 @@
     justify-content: space-between;
     align-content: space-between;
     align-items: center;
+    row-gap: 16px; /* rows never touch, even when the page has to scroll */
     overflow: auto;
 }
 
@@ -43,14 +44,10 @@
     height: 33%;
 }
 
-    #salesOverview > p {
+    #salesOverview > p:not(.emptyNote), #topSelling > p:not(.emptyNote) {
         color: #616161;
         font-size: 15px;
         font-weight: 600;
-    }
-
-    #salesOverview > table {
-        height: 70%;
     }
 
 #topSelling {
@@ -63,11 +60,81 @@
     height: 33%;
 }
 
-#tsmTable, #lsaTable, #seaTable {
-    width: 100%;
-    max-height: 90%;
+/* Boxes with a chart or list: headings stay put, the rest fills the box */
+#salesOverview, #topSelling, #specificStockAlert, #specificExpiryAlert {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 230px;
+}
+
+/* Tall enough to show all five top sellers */
+#salesOverview, #topSelling {
+    min-height: 320px;
+}
+
+/* ---------- Tables ---------- */
+.content .tableScroll {
+    flex: 1;
+    min-height: 0;
     overflow: auto;
 }
+
+#tsmTable, #lsaTable, #seaTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    #tsmTable th, #lsaTable th, #seaTable th {
+        position: sticky;
+        top: 0;
+        background: #ffffff;
+    }
+
+    #tsmTable th, #tsmTable td,
+    #lsaTable th, #lsaTable td,
+    #seaTable th, #seaTable td {
+        padding: 8px 10px;
+        border: none;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+    }
+
+    /* White rows with a grey hover. "!important" overrides the shared stylesheets */
+    #tsmTable tbody tr, #tsmTable tbody td,
+    #lsaTable tbody tr, #lsaTable tbody td,
+    #seaTable tbody tr, #seaTable tbody td {
+        background: #ffffff !important;
+    }
+
+    #tsmTable tbody tr:hover td,
+    #lsaTable tbody tr:hover td,
+    #seaTable tbody tr:hover td {
+        background: #f3f4f6 !important;
+    }
+
+    .content td small {
+        display: block;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    #tsmTable th, #tsmTable td {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        font-size: 14px;
+        line-height: 1.25;
+    }
+
+    #tsmTable td small {
+        font-size: 11px;
+    }
+
+    #tsmTable tr th:last-child, #tsmTable tr td:last-child {
+        text-align: right;
+        white-space: nowrap;
+    }
 
     #lsaTable tr th:last-child, #seaTable tr th:last-child {
         text-align: center;
@@ -77,6 +144,89 @@
         text-align: center;
         color: #e00000;
     }
+
+.expiredTag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.content .emptyNote {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    margin: auto;
+}
+
+/* ---------- Weekly sales chart ---------- */
+.content .weekChart {
+    flex: 1;
+    display: flex;
+    min-height: 130px;
+    padding: 0;
+    list-style: none;
+}
+
+    .weekChart li {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+        margin: 0;
+        border-radius: 6px;
+        text-align: center;
+    }
+
+    .weekChart li:hover,
+    .weekChart li:focus-visible {
+        background: #f3f4f6;
+    }
+
+    .weekChart li:focus-visible {
+        outline: 2px solid var(--reed, #A61D1D);
+        outline-offset: -2px;
+    }
+
+.barArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    min-height: 0;
+    border-bottom: 1px solid #d1d5db; /* baseline */
+}
+
+.barValue {
+    flex-shrink: 0;
+    color: #1f2937;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+.bar {
+    flex-shrink: 0;
+    width: 24px;
+    max-width: 70%;
+    height: calc((100% - 20px) * var(--share, 0) / 100);
+    border-radius: 4px 4px 0 0;
+    background: var(--reed, #A61D1D);
+}
+
+.barDay {
+    color: #616161;
+    font-size: 12px;
+    font-weight: 600;
+}
 
 @media (max-width: 1000px) {
     #totalInventory, #monthlyRevenue, #lowStockAlerts, #ExpiryAlerts {
@@ -102,4 +252,25 @@
         width: 100%;
         height: 20%;
     }
+
+    .barValue {
+        font-size: 10px;
+    }
+}
+
+@media (min-width: 1001px) {
+    .content.staffView > #totalInventory,
+    .content.staffView > #lowStockAlerts,
+    .content.staffView > #ExpiryAlerts {
+        width: 32%;
+    }
+
+    .content.staffView > #specificStockAlert,
+    .content.staffView > #specificExpiryAlert {
+        height: 66%;
+    }
+}
+
+section.content > div {
+    background: #ffffff;
 }

@@ -81,8 +81,14 @@
     text-transform: uppercase;
 }
 
-#userTable tbody tr:hover {
-    background: #fdf5f5;
+/* White rows with a grey hover. "!important" overrides the shared stylesheets */
+#userTable tbody tr,
+#userTable tbody td {
+    background: #ffffff !important;
+}
+
+#userTable tbody tr:hover td {
+    background: #f3f4f6 !important;
 }
 
 #userTable form {

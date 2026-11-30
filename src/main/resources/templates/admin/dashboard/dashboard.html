@@ -12,98 +12,148 @@
 </head>
 <body>
 
-    <nav th:replace="~{fragments/nav :: nav('dashboard')}"></nav>
+<nav th:replace="~{fragments/nav :: nav('dashboard')}"></nav>
 
-    <main>
-        <section class="content">
-            <h1>Dashboard</h1>
+<main>
+    <section class="content"
+             th:with="isAdmin=${currentUser.role().name() == 'ADMIN'}"
+             th:classappend="${isAdmin} ? '' : 'staffView'">
+        <h1>Dashboard</h1>
 
-            <div id="totalInventory">
-                <h2>Total Inventory</h2>
-                <data>12345</data>
-                <p></p>
-            </div>
+        <div id="totalInventory">
+            <h2>Total Inventory</h2>
+            <data th:value="${stock.totalUnits()}"
+                  th:text="${#numbers.formatInteger(stock.totalUnits(), 1, 'COMMA')}">0</data>
+            <p>units in stock</p>
+        </div>
 
-            <div id="monthlyRevenue">
-                <h2>Monthly Revenue</h2>
-                <data>₱123,456</data>
-                <p>from 123 orders</p>
-            </div>
+        <div id="monthlyRevenue" th:if="${isAdmin}">
+            <h2>Monthly Revenue</h2>
+            <data th:value="${sales.monthlyRevenue()}"
+                  th:text="|₱${#numbers.formatDecimal(sales.monthlyRevenue(), 1, 'COMMA', 2, 'POINT')}|">₱0.00</data>
+            <p th:text="|from ${sales.monthlySales()} ${sales.monthlySales() == 1 ? 'sale' : 'sales'} in 30 days|">from 0 sales in 30 days</p>
+        </div>
 
-            <div id="lowStockAlerts">
-                <h2>Low Stock Alerts</h2>
-                <data>123</data>
-                <p>items need attention</p>
-            </div>
+        <div id="lowStockAlerts">
+            <h2>Low Stock Alerts</h2>
+            <data th:value="${stock.lowStock().size()}" th:text="${stock.lowStock().size()}">0</data>
+            <p th:text="${stock.lowStock().size() == 1 ? 'medicine needs attention' : 'medicines need attention'}">medicines need attention</p>
+        </div>
 
-            <div id="ExpiryAlerts">
-                <h2>Expiry Alerts</h2>
-                <data>123</data>
-                <p>items need attention</p>
-            </div>
+        <div id="ExpiryAlerts">
+            <h2>Expiry Alerts</h2>
+            <data th:value="${stock.expiring().size()}" th:text="${stock.expiring().size()}">0</data>
+            <p th:text="${stock.expiring().size() == 1 ? 'batch needs attention' : 'batches need attention'}">batches need attention</p>
+        </div>
 
-            <div id="salesOverview">
-                <h2>Sales Overview</h2>
-                <p>Weekly Sales</p>
-                <table></table>
-            </div>
+        <div id="salesOverview" th:if="${isAdmin}">
+            <h2>Sales Overview</h2>
+            <p th:text="|Last 7 days · ₱${#numbers.formatDecimal(sales.weeklyTotal(), 1, 'COMMA', 2, 'POINT')} total|">Last 7 days</p>
 
-            <div id="topSelling">
-                <h2>Top-Selling Medicines</h2>
-                <table>
+            <ol class="weekChart" aria-label="Sales per day for the last 7 days"
+                th:if="${sales.weeklyTotal().signum() > 0}">
+                <li tabindex="0" th:each="day, stat : ${sales.week()}"
+                    th:title="|${#temporals.format(day.date(), 'EEEE, MMM d')}: ₱${#numbers.formatDecimal(day.total(), 1, 'COMMA', 2, 'POINT')}|">
+                        <span class="barArea">
+                            <span class="barValue"
+                                  th:text="|₱${#numbers.formatDecimal(day.total(), 1, 'COMMA', 0, 'POINT')}|">₱0</span>
+                            <span class="bar" th:style="|--share: ${day.barPercent()}|"></span>
+                        </span>
+                    <span class="barDay"
+                          th:text="${stat.last ? 'Today' : #temporals.format(day.date(), 'EEE')}">Today</span>
+                </li>
+            </ol>
+
+            <p class="emptyNote" th:if="${sales.weeklyTotal().signum() == 0}">No sales in the last 7 days.</p>
+        </div>
+
+        <div id="topSelling" th:if="${isAdmin}">
+            <h2>Top-Selling Medicines</h2>
+            <p>Last 30 days</p>
+
+            <div class="tableScroll" th:if="${!sales.topSellers().isEmpty()}">
+                <table id="tsmTable">
+                    <thead>
                     <tr>
                         <th>Medicine</th>
                         <th>Sales</th>
                     </tr>
-                    <tr>
-                        <td>Amoxicillin 250mg</td>
-                        <td>₱12345</td>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${sales.topSellers()}">
+                        <td>
+                            <span th:text="${item.medicine()}">Medicine</span>
+                            <small th:text="${item.detail()}">Brand</small>
+                        </td>
+                        <td th:text="|₱${#numbers.formatDecimal(item.sales(), 1, 'COMMA', 2, 'POINT')}|">₱0.00</td>
                     </tr>
-                    <tr>
-                        <td>Metformin 250mg</td>
-                        <td>₱12345</td>
-                    </tr>
+                    </tbody>
                 </table>
             </div>
 
-            <div id="specificStockAlert">
-                <h2>Low Stock Alert</h2>
+            <p class="emptyNote" th:if="${sales.topSellers().isEmpty()}">No sales in the last 30 days.</p>
+        </div>
+
+        <div id="specificStockAlert">
+            <h2>Low Stock Alert</h2>
+
+            <div class="tableScroll" th:if="${!stock.lowStock().isEmpty()}">
                 <table id="lsaTable">
+                    <thead>
                     <tr>
                         <th>Medicine</th>
                         <th>Stock</th>
                     </tr>
-                    <tr>
-                        <td>Amoxicillin 250mg</td>
-                        <td>15</td>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${stock.lowStock()}">
+                        <td>
+                            <span th:text="${row.medicine()}">Medicine</span>
+                            <small th:text="${row.detail()}">Brand</small>
+                        </td>
+                        <td>
+                            <span th:text="${#numbers.formatInteger(row.stock(), 1, 'COMMA')}">0</span>
+                            <small th:text="|minimum ${row.minimum()}|">minimum 0</small>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Metformin 250mg</td>
-                        <td>15</td>
-                    </tr>
+                    </tbody>
                 </table>
             </div>
 
-            <div id="specificExpiryAlert">
-                <h2>Expiry Alert</h2>
+            <p class="emptyNote" th:if="${stock.lowStock().isEmpty()}">All medicines are above their minimum stock level.</p>
+        </div>
+
+        <div id="specificExpiryAlert">
+            <h2>Expiry Alert</h2>
+
+            <div class="tableScroll" th:if="${!stock.expiring().isEmpty()}">
                 <table id="seaTable">
+                    <thead>
                     <tr>
                         <th>Medicine</th>
                         <th>Expiration</th>
                     </tr>
-                    <tr>
-                        <td>Amoxicillin 250mg</td>
-                        <td>2026-11-15</td>
+                    </thead>
+                    <tbody>
+                    <tr th:each="row : ${stock.expiring()}">
+                        <td>
+                            <span th:text="${row.medicine()}">Medicine</span>
+                            <small th:text="|Batch ${row.batchNumber()} · ${row.quantity()} left|">Batch</small>
+                        </td>
+                        <td>
+                            <span th:text="${#temporals.format(row.expiryDate(), 'MMM d, yyyy')}">Date</span>
+                            <span class="expiredTag" th:if="${row.expired()}">Expired</span>
+                        </td>
                     </tr>
-                    <tr>
-                        <td>Metformin 250mg</td>
-                        <td>2026-11-15</td>
-                    </tr>
+                    </tbody>
                 </table>
             </div>
-        </section>
-    </main>
 
-    <script src="/shared/navigation.js"></script>
+            <p class="emptyNote" th:if="${stock.expiring().isEmpty()}">Nothing has expired or expires within 30 days.</p>
+        </div>
+    </section>
+</main>
+
+<script src="/shared/navigation.js"></script>
 </body>
 </html>

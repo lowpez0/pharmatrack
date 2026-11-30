@@ -17,6 +17,11 @@ public interface SalesTransactionRepository extends JpaRepository<SalesTransacti
 
     List<SalesTransaction> findByUser_UserIdOrderByTransactionDtDesc(Integer userId);
 
+    // Used by the dashboard
+    List<SalesTransaction> findByTransactionDtGreaterThanEqual(LocalDateTime from);
+
+    long countByTransactionDtGreaterThanEqual(LocalDateTime from);
+
     // userId = null means "all employees"
     @Query(value = """
             select t from SalesTransaction t join fetch t.user

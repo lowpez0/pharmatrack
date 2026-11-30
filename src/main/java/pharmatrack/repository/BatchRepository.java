@@ -46,4 +46,13 @@ public interface BatchRepository extends JpaRepository<Batch, Integer> {
             """)
     List<Batch> findSellableBatchesForUpdate(@Param("medicineId") Integer medicineId,
                                              @Param("today") LocalDate today);
+
+    /** Batches with stock left that expire on or before the cutoff (expired ones too), soonest first. */
+    @Query("""
+            SELECT b FROM Batch b JOIN FETCH b.medicine
+            WHERE b.quantityRemaining > 0
+              AND b.expiryDate <= :cutoff
+            ORDER BY b.expiryDate ASC, b.batchId ASC
+            """)
+    List<Batch> findInStockExpiringBy(@Param("cutoff") LocalDate cutoff);
 }
