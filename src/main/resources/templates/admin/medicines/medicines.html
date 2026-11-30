@@ -94,7 +94,7 @@
     </form>
 </dialog>
 
-<dialog id="addMedicineDialog">
+<dialog id="addMedicineDialog" th:if="${currentUser.role().name() == 'ADMIN'}">
     <div class="addMedicineHeader">
         <h2>Add Medicine</h2>
         <button type="button" id="closeMedicineDialog">&times;</button>
@@ -231,7 +231,8 @@
 <nav th:replace="~{fragments/nav :: nav('medicines')}"></nav>
 
 <main>
-    <section class="content">
+    <section class="content"
+             th:with="isAdmin=${currentUser.role().name() == 'ADMIN'}">
         <!-- PAGE HEADER -->
         <div class="pageHeader">
             <h1>Medicines</h1>
@@ -244,7 +245,8 @@
                     <h2>Medicine Inventory</h2>
                     <p>Total medicines: <span id="medicineCount">0</span>. Click a row to view its batches.</p>
                 </div>
-                <button type="button" id="addMedicineBtn" class="addMedicineBtn">
+                <button type="button" id="addMedicineBtn" class="addMedicineBtn"
+                        th:if="${isAdmin}">
                     <i class="fa-solid fa-plus"></i>
                     Add Medicine
                 </button>

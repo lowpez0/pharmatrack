@@ -372,12 +372,16 @@ const addMedicineBtn = document.getElementById("addMedicineBtn");
 const closeMedicineDialog = document.getElementById("closeMedicineDialog");
 const cancelMedicineBtn = document.getElementById("cancelMedicineBtn");
 
-addMedicineBtn.addEventListener("click", () => addMedicineDialog.showModal());
-closeMedicineDialog.addEventListener("click", () => addMedicineDialog.close());
-cancelMedicineBtn.addEventListener("click", () => addMedicineDialog.close());
-addMedicineDialog.addEventListener("click", event => {
-    if (event.target === addMedicineDialog) addMedicineDialog.close();
-});
+if (addMedicineDialog && addMedicineBtn) {
+    addMedicineBtn.addEventListener("click", () => addMedicineDialog.showModal());
+
+    closeMedicineDialog.addEventListener("click", () => addMedicineDialog.close());
+    cancelMedicineBtn.addEventListener("click", () => addMedicineDialog.close());
+
+    addMedicineDialog.addEventListener("click", event => {
+        if (event.target === addMedicineDialog) addMedicineDialog.close();
+    });
+}
 
 // ========================================
 // SAVE NEW BATCH
