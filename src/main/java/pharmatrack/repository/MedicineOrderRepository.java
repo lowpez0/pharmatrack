@@ -6,7 +6,6 @@ import java.util.List;
 
 public interface MedicineOrderRepository extends JpaRepository<MedicineOrder, Integer> {
 
-    List<MedicineOrder> findAllByOrderByDateOrderedDesc();
     List<MedicineOrder> findAllByOrderByDateOrderedDescOrderIdDesc();
 
 }

@@ -14,7 +14,7 @@ public class AccessPolicy {
     private static final Set<UserRole> EVERYONE = EnumSet.allOf(UserRole.class);
     private static final Set<UserRole> ADMIN_ONLY = EnumSet.of(UserRole.ADMIN);
 
-    // Page prefix -> roles allowed. Edit this map to change who can open what.
+    //Edit this map to change who can open what.
     private static final Map<String, Set<UserRole>> RULES = Map.of(
             "/dashboard", EVERYONE,
             "/sales", EVERYONE,
@@ -42,6 +42,6 @@ public class AccessPolicy {
     }
 
     public String homePath(UserRole role) {
-        return "/dashboard"; // must be a page every role can open
+        return "/dashboard";
     }
 }

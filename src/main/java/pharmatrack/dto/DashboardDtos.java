@@ -9,7 +9,6 @@ public final class DashboardDtos {
     private DashboardDtos() {
     }
 
-    /** Stock figures, shown to every user. */
     public record StockSummary(long totalUnits,
                                List<LowStockRow> lowStock,
                                List<ExpiryRow> expiring) {
@@ -22,7 +21,6 @@ public final class DashboardDtos {
                             LocalDate expiryDate, boolean expired) {
     }
 
-    /** Sales figures, loaded for admins only. */
     public record SalesSummary(BigDecimal monthlyRevenue,
                                long monthlySales,
                                BigDecimal weeklyTotal,
@@ -30,7 +28,6 @@ public final class DashboardDtos {
                                List<TopSeller> topSellers) {
     }
 
-    /** barPercent is the bar's height compared with the best day of the week (0 to 100). */
     public record DaySales(LocalDate date, BigDecimal total, int barPercent) {
     }
 
